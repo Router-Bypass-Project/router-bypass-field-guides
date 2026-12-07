@@ -1,0 +1,69 @@
+# OS junk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Credential and identifier safety -------------------------------------
+# This project must never contain real credentials or identifiers.
+# These patterns are a safety net, not a substitute for checking your diff.
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+credentials*
+*secrets*
+.env
+.env.*
+!env.example
+
+# Network and configuration exports that commonly embed identifiers
+*.pcap
+*.pcapng
+*.har
+*.bak
+*.orig
+*.retry
+
+# Bulk configuration dumps — these almost always contain MACs, serials or keys
+config-backup*
+running-config*
+startup-config*
+
+# --- Large binaries -------------------------------------------------------
+# Images belong in equipment-images/ and should be sized deliberately.
+# Uncompressed or oversized captures do not belong in git history.
+*.iso
+*.img
+*.bin
+*.raw
+*.qcow2
+*.vmdk
+*.ova
+
+# --- Build output ---------------------------------------------------------
+node_modules/
+dist/
+build/
+out/
+*.log
+audits/
+__pycache__/
+
+# --- Archived source documents --------------------------------------------
+# Provenance for inspected sources lives in sources/README.md (title, revision,
+# date, SHA-256). The PDFs themselves are not committed.
+sources/**/*.pdf
+sources/*.pdf

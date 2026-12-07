@@ -1,0 +1,144 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This project intends to use [Semantic Versioning](https://semver.org/spec/v2.0.0.html) for documentation releases.
+
+---
+
+## [Unreleased]
+
+#### Added (foundation)
+
+- **Repository foundation.** Structure: `docs/`, `field-reports/`, `equipment-images/`, `sources/`
+- `README.md` — Long Island / Verizon Fios + Optimum scope statement, evidence classification summary, independence statement
+- `VERIFICATION-STANDARDS.md` — the five evidence classifications, movement rules, redaction standard
+- `CONTRIBUTING.md` — contribution workflow, absolute redaction rule, image policy
+- `CODE_OF_CONDUCT.md`
+- `LICENSE` — **CC BY 4.0**, full official text
+- `LICENSING.md` — licensing policy; records the decision to exclude third-party photography from the initial release
+- Issue templates: verified field installation, equipment identification, technical correction, new workaround, **equipment request**
+- Pull request template with **contributor licensing and ownership declaration** and credential checklist
+- `.gitignore`
+
+#### Changed
+
+- Scope narrowed explicitly to Verizon Fios and Optimum, Long Island emphasis
+- Equipment request template replaces the earlier new-ISP-or-equipment template; ISP scope expansion is no longer a contributor-initiated route
+
+#### Notes (foundation)
+
+- **No third-party photographs are included.** Licensing conflict with CC BY-SA material is recorded and deferred, not resolved.
+
+---
+
+## [0.1] - 2026-12-06
+
+**First release. Preliminary research, not a procedure manual.** This is a documentation
+release, not a software release: 25 field guides, and no field verification of any kind.
+
+#### Contents
+
+- **25 field guides**, FG001-FG025 — 10 for Verizon Fios (6 routers, 4 television) and 15 for
+  Optimum (3 cable modems, 7 cable gateways, 3 fiber gateways, 2 television / combined units).
+  Every guide is linked from [`README.md`](README.md) and listed in
+  [`docs/EQUIPMENT-INDEX.md`](docs/EQUIPMENT-INDEX.md).
+- **The five-classification evidence model** — Manufacturer-confirmed, Field-verified,
+  Independently corroborated, Community-reported, Unresolved. Exactly five; the former
+  qualified form was withdrawn in the consolidation pass. Defined in
+  [`VERIFICATION-STANDARDS.md`](VERIFICATION-STANDARDS.md).
+- **The unresolved register**, [`docs/UNRESOLVED-REGISTER.md`](docs/UNRESOLVED-REGISTER.md):
+  per-guide marker counts and the cross-cutting unknowns, starting with U1 (true WAN bridge
+  mode) and the questions that follow from it.
+- **Source provenance**, [`sources/README.md`](sources/README.md): every inspected document with
+  publisher, printed revision or date, and a SHA-256 hash of the copy that was read.
+
+#### Evidence state at release
+
+- **12 official documents inspected.** 11 held and hashed. 1 — the Altice Labs GR240BG manual,
+  Document Version 4.1-6 — was obtained as a text extraction only, so no PDF is held and no hash
+  could be recorded. `sources/README.md` states this explicitly as a deliberate exception.
+- **Zero field reports received.** No guide carries a `[Field-verified]` claim, and no guide
+  carries an `[Independently corroborated]` claim. Every procedure in this repository is tested
+  against nothing at all.
+- **Manufacturer-confirmed claims are hardware and interface facts only**, and appear in 14 of
+  the 25 guides: FG001-FG006, FG008, FG010, FG011, FG020, FG021, FG022, FG023 and FG024. The
+  other eleven carry none — FG007, FG009, FG012-FG019 and FG025. FG012-FG018 rest on
+  named-but-unopened documents and are Community-reported or Unresolved throughout. FG024
+  (Gateway 6) carries Manufacturer-confirmed hardware facts from Optimum's own Extender 6
+  install page, but its central question — what hardware the box is — remains open.
+- **FG007 (legacy Fios television) and FG019 (legacy Cablevision television)** document retired
+  equipment and contain no bypass procedure at all. They are reference material, not
+  instructions.
+- **Nothing in `docs/general/` is published.** Cross-ISP material is deferred until at least
+  two guides have field verification.
+
+#### What is documented versus unresolved
+
+**Documented:** manufacturer-stated hardware and interface facts for the six Fios routers, for
+several television units, and for the TM1602G, GR140DG, GR240BG, Gateway 5 and Gateway 6; each
+device's role in a residential installation; which settings each device exposes, where a document
+names them.
+
+**Unresolved:** every behavior claim and every procedure. Specifically — whether any ISP router
+supports a true WAN bridge that passes the public address (U1); whether DHCP-server changes
+survive a reboot, power loss or firmware update (U2); which firmware versions are in play on any
+device (U3); how to identify a hardware revision from the label (U4); what happens to television
+service under a changed topology (U5); telephone and voice dependencies (U6); and, for the
+Optimum fiber gateways, which port is the handoff and at what rate, where community reports
+conflict.
+
+#### What a reader should not assume
+
+Do **not** assume:
+
+- that any bypass procedure in this repository works — not one has been run against a real
+  installation;
+- that a described menu path exists on the device in front of you — firmware and hardware
+  revision vary, and almost none of that variation is attributed;
+- that a described step is safe or reversible — a wrong DHCP or bridge setting can lock a reader
+  out of their own router or drop telephone and television service;
+- that "Gateway 5", "Gateway 6" or "Fiber Gateway 6 Max" name a specific model — the first is
+  Optimum marketing language, and the others are designations whose hardware no retrieved
+  document identifies;
+- that a missing guide is an oversight — coverage follows what the project has researched, not
+  everything either provider has ever issued.
+
+#### Added in 0.1
+
+- `README.md` rewritten as a front door: a status and safety banner, a plain-language
+  description of the repository, links to all 25 guides grouped by provider and equipment type,
+  the five-classification table, and navigation to the equipment index, the research register and
+  the contribution rules.
+
+#### Notes for 0.1
+
+- No third-party photographs are included. The licensing conflict recorded in
+  [`LICENSING.md`](LICENSING.md) remains deferred, not resolved.
+
+---
+
+## Format
+
+| Section | Use for |
+|---|---|
+| **Added** | New guides, sections, templates |
+| **Changed** | Substantive revisions to existing content |
+| **Deprecated** | Content being phased out |
+| **Removed** | Content deleted |
+| **Fixed** | Corrections to inaccurate content |
+| **Security** | Anything affecting the redaction standard |
+
+Every entry that corrects a technical claim should name the guide and the classification change.
+
+### Consolidation pass — 2026-12-06
+
+- Added `docs/verizon-fios/cr1000b.md`, `g3100.md`, `g1100.md`, `mi424wr.md`,
+  `westell-9100em.md` — conversions of field guides FG002–FG006. Not field-certified;
+  every field-verification count is 0.
+- Added `docs/EQUIPMENT-INDEX.md` — consolidated index of all 25 planned guides, with
+  eight converted and seventeen marked not converted.
+- Updated `docs/verizon-fios/README.md` to list the six published Fios guides.
+- `tools/validate_guides.py` now skips `EQUIPMENT-INDEX.md`, which is an index rather
+  than a field guide and has no evidence-classification section.
+
