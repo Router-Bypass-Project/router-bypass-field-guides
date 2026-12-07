@@ -8,20 +8,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 ## [Unreleased]
 
-### Known limitation: release publisher attribution
-
-The v0.1 release was published from a personal GitHub account, and GitHub displays
-that account as the release author. GitHub provides no way to set or transfer the
-author of a release: the field is not writable through the API, and an organization
-cannot itself author one. Correcting it would require either renaming the account or
-deleting and recreating the release under a different identity.
-
-This is recorded as an accepted temporary branding limitation, not a defect in the
-documentation or the repository. The commit history carries the neutral project
-identity, and the account in question has no public profile, no public repositories
-and reveals no business association. It will be revisited if the project adopts a
-dedicated publishing identity.
-
 #### Added (foundation)
 
 - **One source table.** All fifteen inspected documents in a single table in
