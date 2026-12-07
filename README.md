@@ -7,7 +7,7 @@
 > **No procedure in this repository has been tested on a real installation.**
 >
 > - **Field reports received: zero.** Every guide carries a `[Field-verified]` count of 0.
-> - **12 official documents inspected** (11 with a recorded SHA-256 hash, 1 read as text only).
+> - **15 official documents inspected** (14 held and hashed, 1 read as text only).
 >   Everything else is `[Community-reported]` or `[Unresolved]`.
 > - The register in [`docs/UNRESOLVED-REGISTER.md`](docs/UNRESOLVED-REGISTER.md) lists more
 >   open questions than answers — deliberately.
@@ -24,14 +24,40 @@
 
 ## What this repository is
 
-This repository documents how residential internet equipment supplied by **Verizon Fios** and
-**Optimum** (formerly Cablevision) behaves when a customer wants to use their own router instead
-of the ISP's. It records what each device is, which settings it exposes, what is known about
-stepping it aside or putting it into a pass-through role, and — frankly — what is still unknown.
-It does not sell a topology, recommend a vendor, or claim that any given setup works. It is a
-reference to be corrected, not a recipe to be followed. The geographic focus is Long Island, New
-York, because that is where the evidence base exists, but the hardware is not Long Island–specific.
-The project is independent and not affiliated with any ISP or equipment manufacturer.
+You are reading a set of 25 reference guides to the equipment **Verizon Fios** and **Optimum**
+(formerly Cablevision) put in residential homes, written for the person standing in front of
+the box. Each guide says what the device is, what its ports and settings actually do, what is
+documented about stepping it aside or putting it into a pass-through role, and what nobody has
+established yet.
+
+The problem this addresses is mundane and common. A customer buys their own router, or needs
+the ISP box to stop interfering with a firewall, a VPN, or a set of wired TVs, and there is no
+single place that says how the hardware behaves. Forums carry fragments; the manuals bury the
+relevant line on page 90; the provider's support script assumes the customer does not care. The
+guides assemble that into one page per model, with the evidence label on every technical claim
+and the underlying documents cited in section 14.
+
+**Who it is for**
+
+- **Technicians and installers** who walk up to a box they have not seen before and need to know,
+  quickly, which model it is, what it will and will not pass through, and which questions are
+  still open before they promise a customer an outcome.
+- **AV and system integrators** doing structured wiring, whole-home video, or managed networks
+  where the ISP gateway sits between them and a working design.
+- **Experienced homeowners** who know what a bridge is and want the same information without
+  reading six manuals.
+
+**What it is not.** It does not sell a topology, recommend a router vendor, or claim that any
+given setup works. It is a reference to be corrected, not a recipe to be followed. The geographic
+focus is Long Island, New York, because that is where the evidence base exists, but the hardware
+is not Long Island–specific. The project is independent and not affiliated with any ISP or
+equipment manufacturer.
+
+**How to read a guide.** Section 1 is hardware and identity. Sections 2 through 12 cover the
+connection, the settings the box exposes, and each known way of putting it into a pass-through
+role. Each claim is tagged with one of [five evidence classifications](#evidence-classifications).
+Section 13 counts them; section 14 cites the documents they rest on. If a step is marked
+[Unresolved], nobody has shown that it works — treat it as a question, not an instruction.
 
 ---
 
@@ -43,6 +69,7 @@ The project is independent and not affiliated with any ISP or equipment manufact
 | See everything still unknown | [`docs/UNRESOLVED-REGISTER.md`](docs/UNRESOLVED-REGISTER.md) — the research register |
 | Understand the evidence labels | [Evidence classifications](#evidence-classifications) below, then [`VERIFICATION-STANDARDS.md`](VERIFICATION-STANDARDS.md) |
 | Know what is in v0.1 | [`CHANGELOG.md`](CHANGELOG.md) — release notes |
+| Report what you saw on your own equipment | [Submit a field report](#how-to-submit-something-in-plain-english) — no Git needed |
 | Contribute a correction or a field report | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | See where the documents came from | [`sources/`](sources/) — provenance and hashes |
 | Read the contribution rules | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
@@ -175,24 +202,51 @@ docs/
 field-reports/             Sanitized reports from real installations (currently empty)
 equipment-images/          Photographs (none included — see LICENSING.md)
 sources/                   Provenance: inspected documents and SHA-256 hashes
-.github/                   Issue and PR templates
+.github/                   Issue and PR templates, and the forms linked in "How to submit"
 tools/                     Validators that check the guides' evidence markers
 ```
 
 ---
 
-## Contributing
+## How to submit something in plain English
 
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request. In short:
+**You do not need to know Git, and you do not need an account on this machine.** Everything
+below happens in a browser on github.com. A free GitHub account is all it takes; it is free and
+takes about a minute if you do not already have one.
 
-- **Never publish credentials, account numbers, addresses, or identifying photographs.**
-- Every technical claim needs an evidence classification.
-- Field reports must state the exact hardware, revision, and firmware you worked on.
-- Corrections are treated as first-class contributions.
+There are five forms, one per kind of contribution. All five are GitHub *issues* — a form you
+fill in and submit. Nothing is edited in place and nothing you submit goes live without a
+maintainer reviewing it.
 
-A single field report against any one of the 25 guides would be the most useful thing this project
-has received to date. The [Verified field installation](.github/ISSUE_TEMPLATE/verified-field-installation.md)
-template is the route.
+| What you have | Form | Direct link |
+|---|---|---|
+| You set something up on real equipment and it worked (or failed) | Verified field installation | [Open the field-report form](https://github.com/Router-Bypass-Project/router-bypass-field-guides/issues/new?template=verified-field-installation.md) |
+| A guide is wrong about your hardware | Technical correction | [Open the correction form](https://github.com/Router-Bypass-Project/router-bypass-field-guides/issues/new?template=technical-correction.md) |
+| You can identify a model, a revision, or tell two similar boxes apart | Equipment identification | [Open the identification form](https://github.com/Router-Bypass-Project/router-bypass-field-guides/issues/new?template=equipment-identification.md) |
+| You have a workaround the guides do not cover | New workaround | [Open the workaround form](https://github.com/Router-Bypass-Project/router-bypass-field-guides/issues/new?template=new-workaround.md) |
+| You want a device not covered yet | Equipment request | [Open the equipment-request form](https://github.com/Router-Bypass-Project/router-bypass-field-guides/issues/new?template=equipment-request.md) |
+| You want to ask a question or discuss something first | Discussions | [Open Discussions](https://github.com/Router-Bypass-Project/router-bypass-field-guides/discussions) |
+
+If those links ask you to sign in, sign in or create the free account, and GitHub returns you
+to the form you clicked.
+
+**What a good field report contains.** The exact model number from the label, the hardware
+revision and firmware shown in the box's administration page, the date, the ISP and service
+type, the steps in order, and what actually happened — including if it failed or surprised you.
+The surprises are worth more than the successes. If a step did not behave the way the guide or
+the manual said, that is the finding.
+
+**One absolute rule, before anything else: never post credentials or identifiers.** No
+passwords, Wi-Fi keys, MAC addresses, serial numbers, account numbers, public IP addresses,
+street addresses, or photographs with any of those visible. If you are unsure, redact it.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full rule and why a leak cannot simply be
+deleted afterwards.
+
+**If you do know Git.** Corrections and new material can also arrive as a pull request; the
+rules and the licensing declaration are in [`CONTRIBUTING.md`](CONTRIBUTING.md) and the
+[PR template](https://github.com/Router-Bypass-Project/router-bypass-field-guides/blob/main/.github/PULL_REQUEST_TEMPLATE.md).
+A single field report against any one of the 25 guides is still the most useful thing this
+project could receive, and the field-report form is the shortest path to submitting one.
 
 By participating you agree to the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 

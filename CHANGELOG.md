@@ -10,6 +10,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 #### Added (foundation)
 
+- **One source table.** All fifteen inspected documents in a single table in
+  [`sources/README.md`](sources/README.md), each with its full SHA-256 where held. The count is
+  reconciled against the table: 15 inspected, 14 hashed, 1 text-only (GR240BG).
+- **Verified source links.** A link is listed only where it was re-downloaded and its SHA-256
+  compared with the recorded value; fourteen documents have one, GR140DG does not.
+- **Participation without Git.** `README.md` has a "How to submit something in plain English"
+  section with direct links to each issue form and to Discussions, so a field report can be
+  submitted from a browser with a free GitHub account.
+- **README introduction rewritten** for technicians, AV and system integrators, and experienced
+  homeowners, with "How to read a guide" and the preliminary-research warning kept in place at
+  the top.
+
 - **Repository foundation.** Structure: `docs/`, `field-reports/`, `equipment-images/`, `sources/`
 - `README.md` — Long Island / Verizon Fios + Optimum scope statement, evidence classification summary, independence statement
 - `VERIFICATION-STANDARDS.md` — the five evidence classifications, movement rules, redaction standard
@@ -55,9 +67,11 @@ release, not a software release: 25 field guides, and no field verification of a
 
 #### Evidence state at release
 
-- **12 official documents inspected.** 11 held and hashed. 1 — the Altice Labs GR240BG manual,
-  Document Version 4.1-6 — was obtained as a text extraction only, so no PDF is held and no hash
-  could be recorded. `sources/README.md` states this explicitly as a deliberate exception.
+- **15 official documents inspected.** 14 held and hashed with their full 64-character
+  SHA-256. 1 — the Altice Labs GR240BG manual, Document Version 4.1-6 — was obtained as a text
+  extraction only, so no PDF is held and no hash could be recorded. `sources/README.md` states
+  this explicitly as a deliberate exception, lists the documents in a single table, and gives a
+  re-checked source link only where the link resolves to that document.
 - **Zero field reports received.** No guide carries a `[Field-verified]` claim, and no guide
   carries an `[Independently corroborated]` claim. Every procedure in this repository is tested
   against nothing at all.
