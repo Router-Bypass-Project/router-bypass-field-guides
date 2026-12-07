@@ -12,7 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 - **One source table.** All fifteen inspected documents in a single table in
   [`sources/README.md`](sources/README.md), each with its full SHA-256 where held. The count is
-  reconciled against the table: 15 inspected, 14 hashed, 1 text-only (GR240BG).
+  reconciled against the table: 15 inspected, 13 with a full SHA-256, 1 with a prefix
+  only (GR140DG), 1 text-only (GR240BG).
 - **Verified source links.** A link is listed only where it was re-downloaded and its SHA-256
   compared with the recorded value; thirteen documents have a full value, GR140DG has a
   16-character prefix only, and GR240BG has none.
