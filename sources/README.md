@@ -7,7 +7,8 @@ reviewer obtain the same document and confirm it is the same file, without putti
 third-party binaries in the repository.
 
 There are **fifteen** documents in the table below. That is the full count of official files
-inspected for v0.1: fourteen were obtained and hashed, and one — the Altice Labs GR240BG
+inspected for v0.1: thirteen have a full SHA-256, GR140DG has a 16-character prefix only,
+and one — the Altice Labs GR240BG
 manual — was read as text only and is recorded without a hash. Some of these documents cover
 more than one piece of equipment; the Verizon *ADD/REPAIR VMS 1100 & Media Client* sheet, for
 example, is the source for both the VMS1100 and the IPC1100. Count documents, not devices.
@@ -29,7 +30,7 @@ and states which of its citations were only identified and not opened.
 | QIP7000 (P2) Series Hybrid QAM/IP HD Set-top Terminal Installation Manual | Motorola | 574702-001 a | `c9deb0730180295e00584feca277cf6e775910d692ccebb01c348202ce42a8d4` | [PDF](https://www.verizon.com/content/dam/verizon/support/consumer/documents/motorola_7232p2_use_4160.pdf) | 3,656,863 bytes; hash matches prefix |
 | Touchstone DOCSIS 3.0 Upgradeable 16x4 Telephony Modem TM1602 datasheet | ARRIS | product code 1000179, v2 | `69887f9a0d598a3a6f92349fd1b7b60db4b4de259d2f4969dba40c24b04f3dab` | [PDF](https://d15yx0mnc9teae.cloudfront.net/sites/default/files/tm1602_datasheet-v2.pdf) | 528,503 bytes; hash matches prefix |
 | Replacing an Altice One Mini | Optimum | COL420OPTMINISWAP; no revision printed | `db6221ce26ecddefa2d5e97e27e90c276a7eddd63ba739ba3a18533b97abc7c8` | [PDF](https://www.optimum.net/cdn/static.tvlistings.optimum.net/ool/static/prod/documents/user-guides/Replacing_an_Altice_One_Mini_Guide.pdf) | 624,185 bytes; hash matches prefix |
-| User Manual – FGW GR140DG Wi-Fi 6 | Altice Labs, S.A. | Document version 4.2-2, 2020-10; 101 pages | not recorded | not verified — see below | — |
+| User Manual – FGW GR140DG Wi-Fi 6 | Altice Labs, S.A. | Document version 4.2-2, 2020-10; 101 pages | `5d861d68f827acce` (prefix only — full value not re-obtained) | not verified — see below | — |
 | FiberGateway User Manual GR240BG | Altice Labs, S.A. | Document Version 4.1-6, 2018-01; 56 pages; text extraction only, no PDF held | none — see note | not verified — see below | — |
 | Optimum "Gateway 5" installation instructions (install or replace a Gateway 5) | CSC Holdings, LLC (Optimum) | document code COL0722OPT1322; © 2022 | `78f6d8a6ac9aef94f05a2b62ef361ae7bf33cda0899b0ff3f1db9769091a3b35` | [PDF](https://www.optimum.net/cdn/static.tvlistings.optimum.net/ool/static/prod/documents/user-guides/Gateway_5_Install_Guide.pdf) | 536,307 bytes, two pages; hash matches prefix |
 

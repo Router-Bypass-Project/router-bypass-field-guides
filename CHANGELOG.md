@@ -14,7 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
   [`sources/README.md`](sources/README.md), each with its full SHA-256 where held. The count is
   reconciled against the table: 15 inspected, 14 hashed, 1 text-only (GR240BG).
 - **Verified source links.** A link is listed only where it was re-downloaded and its SHA-256
-  compared with the recorded value; fourteen documents have one, GR140DG does not.
+  compared with the recorded value; thirteen documents have a full value, GR140DG has a
+  16-character prefix only, and GR240BG has none.
 - **Participation without Git.** `README.md` has a "How to submit something in plain English"
   section with direct links to each issue form and to Discussions, so a field report can be
   submitted from a browser with a free GitHub account.
@@ -67,7 +68,7 @@ release, not a software release: 25 field guides, and no field verification of a
 
 #### Evidence state at release
 
-- **15 official documents inspected.** 14 held and hashed with their full 64-character
+- **15 official documents inspected.** 13 held and hashed with their full 64-character
   SHA-256. 1 — the Altice Labs GR240BG manual, Document Version 4.1-6 — was obtained as a text
   extraction only, so no PDF is held and no hash could be recorded. `sources/README.md` states
   this explicitly as a deliberate exception, lists the documents in a single table, and gives a
@@ -75,10 +76,12 @@ release, not a software release: 25 field guides, and no field verification of a
 - **Zero field reports received.** No guide carries a `[Field-verified]` claim, and no guide
   carries an `[Independently corroborated]` claim. Every procedure in this repository is tested
   against nothing at all.
-- **Manufacturer-confirmed claims are hardware and interface facts only**, and appear in 14 of
-  the 25 guides: FG001-FG006, FG008, FG010, FG011, FG020, FG021, FG022, FG023 and FG024. The
-  other eleven carry none — FG007, FG009, FG012-FG019 and FG025. FG012-FG018 rest on
-  named-but-unopened documents and are Community-reported or Unresolved throughout. FG024
+- **Manufacturer-confirmed claims are hardware and interface facts only**, and appear in 15 of
+  the 25 guides: FG001-FG008, FG010, FG011, FG020, FG021, FG022, FG023 and FG024. The other
+  ten carry none: FG009, FG012-FG019 and FG025. Of the guides that carry none, FG012-FG018
+  rest on named-but-unopened documents and are Community-reported or Unresolved throughout.
+  FG019 (retired Cablevision equipment) and FG025 (no Optimum document exists) also carry
+  none, for the reasons given in their sections 14. FG024
   (Gateway 6) carries Manufacturer-confirmed hardware facts from Optimum's own Extender 6
   install page, but its central question — what hardware the box is — remains open.
 - **FG007 (legacy Fios television) and FG019 (legacy Cablevision television)** document retired

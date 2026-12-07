@@ -7,7 +7,8 @@
 > **No procedure in this repository has been tested on a real installation.**
 >
 > - **Field reports received: zero.** Every guide carries a `[Field-verified]` count of 0.
-> - **15 official documents inspected** (14 held and hashed, 1 read as text only).
+> - **15 official documents inspected** (13 with a full SHA-256, 1 with a prefix only,
+>   1 read as text only).
 >   Everything else is `[Community-reported]` or `[Unresolved]`.
 > - The register in [`docs/UNRESOLVED-REGISTER.md`](docs/UNRESOLVED-REGISTER.md) lists more
 >   open questions than answers — deliberately.
