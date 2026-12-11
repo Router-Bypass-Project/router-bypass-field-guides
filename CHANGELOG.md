@@ -8,6 +8,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 ## [Unreleased]
 
+#### Added (publication)
+
+- **FG026 - Ubee UBC1338 cable gateway.** First equipment guide in this repository built from
+  a firsthand field installation rather than the research library. Records Optimum enabling
+  bridge mode remotely by telephone support, with no manual gateway reboot required. Published
+  as `[Community-reported]`: a single installation, and the gateway hardware revision and
+  firmware were not recorded, so the field-verified bar in `VERIFICATION-STANDARDS.md` section 2 is
+  not met. Also documents voice terminating on a separate eMTA and coax-fed television
+  surviving the change.
+- **Field report FR-001.** Sanitized standalone installation record for the same work.
+- `docs/EQUIPMENT-INDEX.md` - FG026 row; guide count 25 to 26.
+- `docs/optimum-cablevision/README.md` - guide count 15 to 16; the statement that no guide
+  describes a working bridge-mode procedure is now qualified rather than absolute.
+- `docs/optimum-cablevision/gateway-6.md` - cross-reference to the UBC1338 guide.
 #### Added (foundation)
 
 - **One source table.** All fifteen inspected documents in a single table in

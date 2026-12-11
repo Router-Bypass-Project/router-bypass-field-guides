@@ -34,6 +34,7 @@ body fails the evidence validators.
 | UBC1319 (FG015) | 0 | 0 | 13 | 45 | 0 |
 | UBC1322 (FG016) | 0 | 0 | 15 | 46 | 0 |
 | UBC1326 (FG017) | 0 | 0 | 12 | 45 | 0 |
+| UBC1338 (FG026) | 0 | 0 | 19 | 10 | 1 |
 | Customer-owned DOCSIS 3.1 (FG018) | 0 | 0 | 13 | 39 | 0 |
 | Legacy Cablevision TV (FG019) | 0 | 0 | 11 | 56 | 0 |
 | Fiber Gateway GR140DG (FG021) | 27 | 0 | 2 | 59 | 0 |
@@ -46,8 +47,11 @@ body fails the evidence validators.
 | Fios TV One VMS4100/IPC4100 (FG009) | 0 | 0 | 14 | 74 | 0 |
 | Fios TV+ VMS4100ATV/Stream (FG010) | 8 | 0 | 3 | 80 | 0 |
 
-**Field reports received: zero.** Every procedure in this repository is untested against a
-real installation. That is the single most important fact on this page.
+**Field reports received: one.** `FR-001` records Optimum enabling bridge mode remotely
+on a Ubee UBC1338, performed mid-August 2026 and recorded 2026-12-11. It is published as
+`[Community-reported]`, not Field-verified, because the gateway hardware revision and
+firmware were not recorded. Every other procedure here remains untested against a real
+installation, and that is still the single most important fact on this page.
 
 There are five classifications and no others: Manufacturer-confirmed, Field-verified,
 Independently corroborated, Community-reported, Unresolved. Retrieval status is not a
@@ -145,9 +149,11 @@ record the label on the unit and not rely on the guide's naming.
 
 Four Optimum integrated gateways in this repository (TG1672G, UBC1319, UBC1322, UBC1326)
 are documented as bypassable **only** through ISP-provisioned bridge mode, because none of
-the source research establishes a local bridge menu on the Optimum build. **No guide
-records a confirmed instance of Optimum provisioning bridge mode on any of them**, and
-none identifies which Ethernet port becomes the handoff. This is the Optimum equivalent
+the source research establishes a local bridge menu on the Optimum build. **One guide now records
+such an instance** - `ubc1338.md`, on the UBC1338, from a firsthand installer account.
+That does not extend to TG1672G, UBC1319, UBC1322 or UBC1326, and the handoff port was not
+recorded even for the UBC1338. For those four models no confirmed instance exists, and none
+identifies which Ethernet port becomes the handoff. This is the Optimum equivalent
 of U1 and the most useful question to settle for cable accounts: if Optimum will
 provision bridge mode on one of these models, several guides collapse into one
 procedure. Until then, treating any of them as bridgeable is a guess.

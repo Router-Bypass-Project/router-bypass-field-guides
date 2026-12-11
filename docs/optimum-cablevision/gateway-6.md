@@ -17,7 +17,10 @@ revision, the port layout, the radio standard or the handoff port of either box.
 This guide therefore does one thing properly: it tells a technician how to tell which box
 they are looking at, using evidence Optimum publishes. Every capability question
 afterwards is an open question. The fiber member of the pair is the subject of FG025 when
-shipped as the Max; the coax member has no model-level guide in this repository.
+shipped as the Max. The coax member has no model-level guide tied to the Gateway 6 name, though
+the UBC1338 in the Ubee UBC13xx family now has one: see [`ubc1338.md`](ubc1338.md).
+Whether that guide covers the box you are holding depends on the label, not on the
+Gateway 6 name.
 
 **Not field-tested.** Every numbered step is unresolved.
 
@@ -57,6 +60,9 @@ shipped as the Max; the coax member has no model-level guide in this repository.
   including Ubee UBC13xx and UBC1330 figures `[Community-reported]`. These are
   **unverified for this guide** and are recorded only so a technician knows what to check
   on the label, not as fact.
+    **UBC1338 is now documented separately** - [`ubc1338.md`](ubc1338.md) - including a firsthand
+    account of Optimum enabling bridge mode remotely. That guide does not establish that a box sold
+    as Gateway 6 *is* a UBC1338; check the label.
 
 ---
 

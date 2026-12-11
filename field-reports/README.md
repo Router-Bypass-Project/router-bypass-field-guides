@@ -2,7 +2,14 @@
 
 Sanitized reports from real installations.
 
-**Nothing here yet.** Reports are submitted via the [Verified field installation](../.github/ISSUE_TEMPLATE/verified-field-installation.md) issue template and published here once reviewed.
+## Published reports
+
+- [`2026-08-01-optimum-ubc1338.md`](2026-08-01-optimum-ubc1338.md) — Optimum UBC1338,
+  bridge mode provisioned remotely by telephone support. Mid-August 2026; recorded
+  2026-12-11. `[Community-reported]` — single installation, hardware revision and
+  firmware not recorded.
+
+Further reports are submitted via the [Verified field installation](../.github/ISSUE_TEMPLATE/verified-field-installation.md) issue template and published here once reviewed.
 
 ## Requirements before a report is published
 
@@ -11,9 +18,20 @@ Sanitized reports from real installations.
 - Observed result — not expected result
 - **All identifiers redacted**
 
+## Incomplete reports
+
+A report may be published with fields missing, provided it says which ones and why. Such a
+report is classified `[Community-reported]` rather than `[Field-verified]`, and the omission is
+stated in the report itself, not left for a reader to discover. Publishing what was observed,
+with the gaps named, is more useful than withholding it until it is complete.
+
 ## Naming
 
 `YYYY-MM-DD-<isp>-<model-slug>.md`
+
+Where the contributor gives only an approximate period (for example "mid-August 2026"), the
+filename uses the first day of that period and the report states the approximation. The
+filename is an identifier, not a claim of precision.
 
 ## Why reports matter
 

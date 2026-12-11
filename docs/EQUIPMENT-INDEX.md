@@ -1,11 +1,11 @@
 # Equipment Index
 
-**v0.1 — Preliminary.** All 25 numbered guides are converted and none is field-verified.
+**v0.1 — Preliminary.** All 26 numbered guides are converted and none is field-verified.
 Start at [README.md](../README.md) if you are new to the repository.
 
-Consolidated index of all 25 equipment field guides in this repository. These are the
-twenty-five numbered guides FG001-FG025; a further row is a named sub-model or variant of
-one of them. All twenty-five numbered guides marked **converted** have been reworked
+Consolidated index of all 26 equipment field guides in this repository. These are the
+twenty-six numbered guides FG001-FG026; a further row is a named sub-model or variant of
+one of them. Twenty-five of the numbered guides marked **converted** have been reworked
 into this repository's format with evidence classifications.
 
 The guides were converted to this format in successive batches, and the conversion
@@ -73,6 +73,7 @@ sources give them; where a designation is a marketing name rather than a unique 
 | FG023 | Optimum | [Gateway 5 (marketing designation)](optimum-cablevision/gateway-5.md) | `docs/optimum-cablevision/gateway-5.md` | Optimum | Cable gateway (identification) | converted |
 | FG024 | Optimum | [Gateway 6 (coax and fiber)](optimum-cablevision/gateway-6.md) | `docs/optimum-cablevision/gateway-6.md` | Optimum | Gateway | converted |
 | FG025 | Optimum | [Fiber Gateway 6 Max](optimum-cablevision/gateway-6-max.md) | `docs/optimum-cablevision/gateway-6-max.md` | Optimum | Fiber gateway | converted |
+| FG026 | Ubee | [UBC1338](optimum-cablevision/ubc1338.md) | `docs/optimum-cablevision/ubc1338.md` | Optimum | Cable gateway | published |
 ---
 
 ## Status notes
@@ -100,7 +101,9 @@ sources give them; where a designation is a marketing name rather than a unique 
   exactly as the source gives them and are marked unverified. Do not treat them as confirmed
   product names.
 - **No field-verified claims.** No guide in this repository currently contains a
-  claim at the field-verified level. See each guide's section 13.
+  claim at the field-verified level. FG026 (Ubee UBC1338) is the first guide to record a
+  firsthand field installation, but it is published as `[Community-reported]` because the
+  gateway hardware revision and firmware were not recorded. See each guide's section 13.
 
 ## Scope
 

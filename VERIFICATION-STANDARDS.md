@@ -106,6 +106,13 @@ technician who writes "I tried it and it worked" does not.
 
 **Use it for:** surfacing a plausible behavior worth checking, and for recording observations that would otherwise be lost.
 
+**Firsthand but incomplete evidence publishes here.** A contributor who performed a procedure
+themselves, but did not record every field required by section 2 (typically hardware revision or
+firmware version), is reporting primary evidence that falls short of Field-verified. It is
+published under this classification, and the report should say which fields are missing. Omission
+of a required field keeps evidence out of Field-verified; it does not make the report
+second-hand.
+
 **Do not use it for:** anything a reader might follow as a procedure without reading carefully.
 
 ---

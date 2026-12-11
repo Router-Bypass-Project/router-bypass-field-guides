@@ -2,7 +2,8 @@
 
 Field guides for Optimum and legacy Cablevision-supplied equipment.
 
-**Status: fifteen guides published.** None is field-verified. Every guide in this
+**Status: sixteen guides published.** One guide carries a firsthand field experience;
+the remainder are not field-verified. Every guide in this
 directory states in its section 14 which manufacturer or ISP documents were inspected and
 which were only named. Where nothing was opened the claims are Community-reported or
 Unresolved rather than Manufacturer-confirmed.
@@ -15,8 +16,14 @@ hash could be recorded; its section 14 and sources/README.md both say so, and a 
 should re-obtain the PDF before citing those figures. All such claims are hardware and
 interface facts.
 
-**No guide in this directory describes a working bridge-mode procedure**, and neither
-fiber gateway manual contains a customer-facing bridge setting at all.
+**One guide now describes a bridge-mode procedure that has worked in the field.**
+
+`ubc1338.md` records a firsthand installer account of Optimum enabling bridge mode remotely
+on a UBC1338 by telephone support. It is a single installation, not a repeatable proof, and
+the gateway's own mode was never read from the device. Section 6.2 of that guide says so
+plainly rather than presenting the install as measured. The rest of this directory still has
+no confirmed bridge procedure, and neither fiber gateway manual contains a customer-facing
+bridge setting at all.
 
 **Cable modems and customer-owned modems**
 
@@ -42,6 +49,9 @@ fiber gateway manual contains a customer-facing bridge setting at all.
   Preliminary). AA variant has MoCA, BA does not; TV consequences unresolved.
 - [`ubc1326.md`](ubc1326.md) - Ubee UBC1326 DOCSIS 3.1 gateway (v0.1.0,
   Preliminary). Thinnest documentation of the batch; bridge port unconfirmed.
+- [`ubc1338.md`](ubc1338.md) - Ubee UBC1338 DOCSIS 3.1 gateway (v0.2.0,
+  Preliminary). Remote bridge provisioning confirmed on one installation; hardware revision
+  and firmware unknown. Voice-on-separate-eMTA and coax-fed TV topology.
 
 **Fiber gateways**
 

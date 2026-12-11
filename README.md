@@ -1,12 +1,15 @@
 # ISP Router Bypass Field Guides
 
-**v0.1 — Preliminary research. Not field-tested.**
+**v0.1 — Preliminary research. One field report published.**
 
 > ## ⚠ Read this before anything else
 >
-> **No procedure in this repository has been tested on a real installation.**
+> **One procedure has been performed on a real installation. Twenty-five have not.**
 >
-> - **Field reports received: zero.** Every guide carries a `[Field-verified]` count of 0.
+> - **Field reports received: one.** [`FR-001`](field-reports/2026-08-01-optimum-ubc1338.md)
+>   covers Optimum enabling bridge mode remotely on a Ubee UBC1338. It is published under
+>   `[Community-reported]` because the hardware revision and firmware were not recorded, so
+>   every guide still carries a `[Field-verified]` count of 0.
 > - **15 official documents inspected** (13 with a full SHA-256, 1 with a prefix only,
 >   1 read as text only).
 >   Everything else is `[Community-reported]` or `[Unresolved]`.
@@ -25,7 +28,7 @@
 
 ## What this repository is
 
-You are reading a set of 25 reference guides to the equipment **Verizon Fios** and **Optimum**
+You are reading a set of 26 reference guides to the equipment **Verizon Fios** and **Optimum**
 (formerly Cablevision) put in residential homes, written for the person standing in front of
 the box. Each guide says what the device is, what its ports and settings actually do, what is
 documented about stepping it aside or putting it into a pass-through role, and what nobody has
@@ -77,9 +80,10 @@ Section 13 counts them; section 14 cites the documents they rest on. If a step i
 
 ---
 
-## The 25 field guides
+## The 26 field guides
 
-Every guide is linked below. Each states its own evidence section; none is field-tested. Guides
+Every guide is linked below. Each states its own evidence section; one carries a firsthand field
+experience and the rest are untested. Guides
 marked *(retired)* document equipment no longer issued and contain no bypass procedure.
 
 ### Verizon Fios — routers (6)
@@ -110,7 +114,7 @@ marked *(retired)* document equipment no longer issued and contain no bypass pro
 | FG012 | [ARRIS TM3402](docs/optimum-cablevision/tm3402.md) |
 | FG018 | [Customer-owned DOCSIS 3.1 modems (ARRIS S33 / S34)](docs/optimum-cablevision/customer-owned-docsis31.md) |
 
-### Optimum — cable gateways (7)
+### Optimum — cable gateways (8)
 
 | Guide | Device |
 |---|---|
@@ -121,6 +125,7 @@ marked *(retired)* document equipment no longer issued and contain no bypass pro
 | FG017 | [Ubee UBC1326](docs/optimum-cablevision/ubc1326.md) |
 | FG023 | [Optimum Gateway 5 *(marketing designation)*](docs/optimum-cablevision/gateway-5.md) |
 | FG024 | [Optimum Gateway 6, coax and fiber](docs/optimum-cablevision/gateway-6.md) |
+| FG026 | [Ubee UBC1338](docs/optimum-cablevision/ubc1338.md) *(firsthand field report)* |
 
 ### Optimum — fiber gateways (3)
 
@@ -137,7 +142,7 @@ marked *(retired)* document equipment no longer issued and contain no bypass pro
 | FG019 | [Legacy Cablevision television equipment *(retired)*](docs/optimum-cablevision/legacy-cablevision-tv.md) |
 | FG020 | [Altice One / Altice One Mini](docs/optimum-cablevision/altice-one.md) |
 
-That is 25 guides: 10 Verizon Fios and 15 Optimum. Sub-model rows (for example UBC1322AA / BA,
+That is 26 guides: 10 Verizon Fios and 16 Optimum. Sub-model rows (for example UBC1322AA / BA,
 SURFboard S33 / S34) live inside their parent guide and are enumerated in
 [`docs/EQUIPMENT-INDEX.md`](docs/EQUIPMENT-INDEX.md).
 
@@ -195,7 +200,7 @@ VERIFICATION-STANDARDS.md  The five classifications, in full
 LICENSING.md               Licensing policy
 CODE_OF_CONDUCT.md
 docs/
-  EQUIPMENT-INDEX.md       Model-by-model index of all 25 guides
+  EQUIPMENT-INDEX.md       Model-by-model index of all 26 guides
   UNRESOLVED-REGISTER.md   Every open question, consolidated
   verizon-fios/            10 Verizon Fios guides
   optimum-cablevision/     15 Optimum guides
@@ -246,7 +251,7 @@ deleted afterwards.
 **If you do know Git.** Corrections and new material can also arrive as a pull request; the
 rules and the licensing declaration are in [`CONTRIBUTING.md`](CONTRIBUTING.md) and the
 [PR template](https://github.com/Router-Bypass-Project/router-bypass-field-guides/blob/main/.github/PULL_REQUEST_TEMPLATE.md).
-A single field report against any one of the 25 guides is still the most useful thing this
+A single field report against any one of the remaining guides is still the most useful thing this
 project could receive, and the field-report form is the shortest path to submitting one.
 
 By participating you agree to the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
