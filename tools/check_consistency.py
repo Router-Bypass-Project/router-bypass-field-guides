@@ -394,7 +394,32 @@ def check_prose_counts(total, covered_guides, problems):
             continue
 
         text = read(p)
-        for lineno, line in enumerate(text.splitlines(), 1):
+        # Count claims wrap across lines in this corpus. Evaluating one physical
+        # line at a time made every wrapped claim invisible, which is how a
+        # 26-of-27 claim sat on the front page unchallenged. Join each paragraph
+        # (blank-line separated) into one logical line first, and report the
+        # number of the line the paragraph starts on.
+        paragraphs = []
+        cur, start = [], None
+        for idx, physical in enumerate(text.splitlines(), 1):
+            if not physical.strip():
+                if cur:
+                    paragraphs.append((start, ' '.join(cur)))
+                    cur, start = [], None
+                continue
+            # A list item starts a NEW logical line: consecutive bullets are not
+            # blank-line separated, and joining them hid every bullet after the
+            # first from the ^-anchored status checks.
+            if re.match(r'^\s{0,3}(?:[-*+]|\d+[.)])\s+', physical) and cur:
+                paragraphs.append((start, ' '.join(cur)))
+                cur = []
+            if start is None or not cur:
+                start = idx
+            cur.append(re.sub(r'^\s*(?:>\s*)+', '', physical).strip())
+        if cur:
+            paragraphs.append((start, ' '.join(cur)))
+
+        for lineno, line in paragraphs:
             if re.match(r"^\s*\|", line):
                 continue  # tables are checked structurally by C1/C6
             # Blockquote banners ("    > ...") count too: the stale-count banner
@@ -457,7 +482,9 @@ def check_prose_counts(total, covered_guides, problems):
                 if m.group("m") is not None and int(m.group("m")) != total:
                     problems.append("%s:%d: '%s' but the index lists %d guides"
                                     % (name, lineno, m.group(0), total))
-                elif n is not None and n != total - covered_guides:
+                # The of-the-N qualifier names the TOTAL, not the uncovered figure,
+                # so 27-of-27 must still be compared against total - covered.
+                if n is not None and n != total - covered_guides:
                     problems.append(
                         "%s:%d: '%s' but %d guides have no documented installation "
                         "(of %d; %d distinct guide(s) covered by a field report)"

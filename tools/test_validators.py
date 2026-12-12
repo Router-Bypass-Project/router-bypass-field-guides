@@ -334,6 +334,35 @@ class ConsistencyChecks(unittest.TestCase):
                "Published (2).", "Published (3).")
         self.assertCaught("distinct guides are covered by a field report")
 
+    def test_uncovered_claim_wrapped_across_lines_is_checked(self):
+        """A count claim that wraps across lines must still be evaluated.
+
+        The front-page banner reads "... 25 of the 27 guides have no" / "documented
+        installation ..." across two physical lines. Line-scoped evaluation made
+        every wrapped claim invisible, and an injected 27-of-27 passed clean.
+        """
+        mutate(self.root, "README.md",
+               "25 of the 27 guides have no",
+               "27 of the 27 guides have no")
+        self.assertCaught("27 of the 27 guides")
+
+    def test_uncovered_claim_wrapped_correct_value_passes(self):
+        """The same wrapped claim with the CORRECT figure must still pass."""
+        mutate(self.root, "README.md",
+               "25 of the 27 guides have no",
+               "25 of the 27 guides have no")
+        code, out = run_check(self.root)
+        self.assertEqual(code, 0, out)
+
+    def test_contiguous_bullets_are_each_checked(self):
+        """Consecutive list items are not blank-line separated.
+
+        Joining them into one paragraph hid every bullet after the first from
+        the ^-anchored status checks: 'Published (3).' passed clean.
+        """
+        mutate(self.root, "docs/EQUIPMENT-INDEX.md",
+               "**Published (2).**", "**Published (3).**")
+        self.assertCaught("but 2 distinct guides are covered")
     def test_private_phrase_split_across_lines(self):
         """A phrase wrapped over a newline must not evade the private scan."""
         p = os.path.join(self.root, "docs", "EQUIPMENT-INDEX.md")
