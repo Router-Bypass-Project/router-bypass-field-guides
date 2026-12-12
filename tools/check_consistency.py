@@ -483,6 +483,18 @@ def guide_h1(path):
 
 def check_register(guides, mapping, problems):
     text = read(os.path.join(REPO, "docs", "UNRESOLVED-REGISTER.md"))
+    # Which FG each published field report points at, from its "Related guide"
+    # link. Used to validate the register's field-report column.
+    _reports_by_fg = {}
+    _frdir = os.path.join(REPO, "field-reports")
+    for _fn in sorted(os.listdir(_frdir)):
+        if not _fn.endswith(".md") or _fn == "README.md":
+            continue
+        _body = read(os.path.join(_frdir, _fn))
+        for _link in re.findall(r"\]\(\.\./docs/([^)]+\.md)\)", _body):
+            _fg = mapping.get(_link.replace("\\", "/"))
+            if _fg is not None:
+                _reports_by_fg[_fg] = _reports_by_fg.get(_fg, 0) + 1
     rowset = set()
     for line in text.splitlines():
         m = re.match(r"^\|\s*([^|]+?)\s*\|", line)
@@ -529,6 +541,7 @@ def check_register(guides, mapping, problems):
     hdr_idx = next((i for i, ln in enumerate(reg_lines)
                     if re.match(r"^\|\s*Guide\s*\|", ln)), None)
     reg_counts = {}
+    reg_fr = {}
     if hdr_idx is not None:
         header = [c.strip() for c in split_row(reg_lines[hdr_idx])]
         corr_idx = next((i for i, c in enumerate(header)
@@ -538,6 +551,8 @@ def check_register(guides, mapping, problems):
         # field-reports column.
         num_cols = [i for i, c in enumerate(header)
                     if i > 0 and "field report" not in c.lower()]
+        fr_idx = next((i for i, c in enumerate(header)
+                       if "field report" in c.lower()), None)
         for ln in reg_lines[hdr_idx + 1:]:
             if not ln.strip().startswith("|"):
                 break
@@ -578,6 +593,17 @@ def check_register(guides, mapping, problems):
                 # absent, recorded as None so the check can call it out.
                 five = (vals[num_cols[0]], vals[num_cols[1]], None,
                         vals[num_cols[2]], vals[num_cols[3]])
+            # The field-report count is generated from field-reports/*.md but was
+            # never validated: a row could claim 7 reports while only 1 existed and
+            # every check passed. Validate it like the other numeric columns.
+            if fr_idx is not None:
+                fr_cell = cells[fr_idx] if fr_idx < len(cells) else ''
+                if re.fullmatch(r'-?\d+', fr_cell):
+                    reg_fr[key] = int(fr_cell)
+                else:
+                    problems.append(
+                        "docs/UNRESOLVED-REGISTER.md: row '%s' has a "
+                        "non-numeric field-report count %r" % (label, fr_cell))
             reg_counts[key] = five
 
     def five_dim(row):
@@ -636,6 +662,17 @@ def check_register(guides, mapping, problems):
                 "docs/UNRESOLVED-REGISTER.md: row '%s' says %s but the guide "
                 "body measures %s (Manufacturer, Field, Corroborated, "
                 "Community, Unresolved)" % (hit, stored, actual))
+
+        # The field-report count is not a body marker: it is derived from
+        # field-reports/*.md. Validate it against that count so a row cannot
+        # claim more reports than exist.
+        if hit in reg_fr and fg is not None:
+            want_fr = _reports_by_fg.get(fg, 0)
+            if reg_fr[hit] != want_fr:
+                problems.append(
+                    "docs/UNRESOLVED-REGISTER.md: row '%s' claims %d field "
+                    "report(s) but %d published report(s) name FG%03d"
+                    % (hit, reg_fr[hit], want_fr, fg))
 
     # A register row that matched no guide is leftover coverage (usually a
     # guide deleted or renamed). Report it rather than leaving it inert.

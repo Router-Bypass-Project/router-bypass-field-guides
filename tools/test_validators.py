@@ -418,6 +418,27 @@ class ConsistencyChecks(unittest.TestCase):
                "`[Independently corroborated]`\n\n"
                "## 1. Equipment identification")
         self.assertCaught("but the guide body measures (10, 0, 1, 16, 63)")
+    def test_ir21_field_report_count_is_validated(self):
+        """The register field-report count must be validated, not just written.
+
+        It is generated from field-reports/*.md, but a wrong value used to
+        pass every check (unlike the classification counts beside it).
+        """
+        text = self._register_text()
+        old = "| TW-210X-A ONT (FG027) | 0 | 0 | 0 | 19 | 10 | 1 |"
+        self.assertIn(old, text)
+        self._write_register(text.replace(
+            old, "| TW-210X-A ONT (FG027) | 0 | 0 | 0 | 19 | 10 | 7 |", 1))
+        self.assertCaught("claims 7 field report(s)")
+
+    def test_ir21_field_report_count_must_be_numeric(self):
+        """A non-numeric field-report cell must fail like the other columns."""
+        text = self._register_text()
+        old = "| TW-210X-A ONT (FG027) | 0 | 0 | 0 | 19 | 10 | 1 |"
+        self.assertIn(old, text)
+        self._write_register(text.replace(
+            old, "| TW-210X-A ONT (FG027) | 0 | 0 | 0 | 19 | 10 | abc |", 1))
+        self.assertCaught("non-numeric field-report count")
     def test_ir22_duplicate_register_row_fails(self):
         """IR-22: two rows for one guide were collapsed by a dict; now fail."""
         text = self._register_text()
