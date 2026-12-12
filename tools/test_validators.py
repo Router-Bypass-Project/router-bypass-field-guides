@@ -183,9 +183,17 @@ class ConsistencyChecks(unittest.TestCase):
 
     # --- V-01 -----------------------------------------------------------
     def test_stale_v01_banner(self):
-        mutate(self.root, "README.md",
-               "**v0.2.1 — Preliminary research. Two field reports published.**",
-               "**v0.1 — Preliminary research. One field report published.**")
+        # Derive the live banner instead of pinning a version literal: a
+        # release that bumps the banner must not break this test, but a
+        # genuinely stale banner must still be caught.
+        with open(os.path.join(self.root, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+        m = re.search(r"^\*\*v(\d+\.\d+(?:\.\d+)?)\s*[\u2014-]", readme, re.M)
+        self.assertIsNotNone(m, "no version banner found in README.md")
+        live = m.group(0).rstrip()
+        stale = live.replace("**v" + m.group(1), "**v0.1", 1)
+        self.assertNotEqual(live, stale, "banner rewrite produced no change")
+        mutate(self.root, "README.md", live, stale)
         self.assertCaught("banner says v0.1")
 
     def test_new_field_report_moves_expected_counts(self):
