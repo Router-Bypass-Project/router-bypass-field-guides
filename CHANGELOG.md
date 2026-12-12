@@ -21,12 +21,14 @@ documented working installation's facts are altered.
 #### Correction to a historical entry
 
 - **`[0.1]` did not hold 13 full hashes, and its hash split was misstated.** The 0.1
-  *Evidence state at release* entry described 15 documents as 13 hashed plus one text-only
-  (GR240BG) with no hash, leaving one document unaccounted for. Checked against the tagged
-  v0.1 snapshot, the record is worse than that: v0.1's `sources/README.md` has **14 document
-  rows and ZERO full 64-character SHA-256 values** — 13 rows hold a 16-character prefix only
-  and 1 holds no hash at all. No full hash existed in v0.1. Its own wording that documents were
-  "held and hashed with their full 64-character SHA-256" was therefore **false when published**.
+  *Evidence state at release* entry claimed **"12 official documents inspected. 11 held and
+  hashed."** Checked against the tagged v0.1 snapshot, that undercounts its own source table,
+  which lists **14 documents**: 13 carry a 16-character SHA-256 prefix and 1 (GR240BG) carries
+  none. Two documents the table records were not counted in the release note.
+  The release note was also wrong about *kind*: it said "held and hashed", which reads as a full
+  hash, and **no full 64-character SHA-256 existed anywhere in v0.1** — every value was a
+  16-character prefix. The full values first appear in v0.2. So v0.1 both undercounted its
+  documents and overstated the strength of the hashes it did record.
 - **Historical counts and current counts are different things.** A "historical" count is what a
   given tagged snapshot actually contained (v0.1: 14 rows, 0 full / 13 prefix / 1 none; v0.2: 15
   rows, 13 full / 1 prefix / 1 none). A "current" count is what the un-tagged `sources/README.md`
