@@ -7,8 +7,8 @@ reviewer obtain the same document and confirm it is the same file, without putti
 third-party binaries in the repository.
 
 There are **fifteen** documents in the table below. **This table is the CURRENT state, not the
-v0.1 snapshot, and the two differ.** The v0.1 release's own copy of this file has 16 rows and
-**no full 64-character SHA-256 at all** — 13 rows hold a 16-character prefix and 3 hold no hash
+v0.1 snapshot, and the two differ.** The v0.1 release's own copy of this file has 14 rows and
+**no full 64-character SHA-256 at all** — 13 rows hold a 16-character prefix and 1 holds no hash
 — so its claim that documents were hashed with full values was wrong when it was published
 (see the correction note under `[0.2.2]` in `CHANGELOG.md`). Today's table, re-checked for the
 current revision, is 15 rows: **thirteen carry a full SHA-256, GR140DG carries a 16-character
