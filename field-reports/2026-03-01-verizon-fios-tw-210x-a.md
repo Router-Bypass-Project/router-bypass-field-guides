@@ -40,8 +40,8 @@ directory, where bridge provisioning is the whole exercise.
 | ONT firmware | **Not recorded** — not customer-accessible |
 
 The customer router is deliberately not named in the procedure. Nothing here depends on which
-router is used, provided it terminates a DHCP WAN. The specific model used on this
-installation is recorded as evidence in the related guide, not as a requirement.
+router is used, provided it terminates a DHCP WAN. The specific model used on this installation
+is **not recorded** — neither this report nor the related guide (FG027) identifies it.
 
 ---
 

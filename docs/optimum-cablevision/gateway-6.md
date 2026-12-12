@@ -308,9 +308,10 @@ therefore support nothing in this guide and are not cited as evidence. No Gatewa
 install-guide PDF exists at the Optimum user-guide path probed (HTTP 404 for four
 plausible filenames), and no Gateway 6 data sheet was found.
 
-**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
-study. No installation described in this guide was performed under the
-field-verification standard.
+**Derivation statement.** This guide is a technical reference compiled from the sources
+listed in section 14; no installation described here was performed under the
+field-verification standard. Source count and retrieval state per section 14: only the Optimum Extender 6 install page was retrieved; the gateway hardware itself is identified, not documented. None of the documents named above was inspected for the purpose of this 0.2.2 revision;
+the states recorded are those of the 0.1 conversion and section 14 is unchanged.
 
 ---
 

@@ -427,9 +427,10 @@ the adapter compatibility question is open.
 own wording, including the "VMS4100ATV" and "Stream TV" designations the source flags as
 needing verification. They are not asserted as confirmed here.
 
-**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
-study. No installation described in this guide was performed under the
-field-verification standard.
+**Derivation statement.** This guide is a technical reference compiled from the sources
+listed in section 14; no installation described here was performed under the
+field-verification standard. Source count and retrieval state per section 14: the Verizon Fios TV+ setup instructions were retrieved and inspected; the app FAQ was not opened and the community items were not. None of the documents named above was inspected for the purpose of this 0.2.2 revision;
+the states recorded are those of the 0.1 conversion and section 14 is unchanged.
 
 ---
 

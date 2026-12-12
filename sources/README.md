@@ -7,9 +7,11 @@ reviewer obtain the same document and confirm it is the same file, without putti
 third-party binaries in the repository.
 
 There are **fifteen** documents in the table below. That is the full count of official files
-inspected for v0.1: thirteen have a full SHA-256, GR140DG has a 16-character prefix only,
-and one — the Altice Labs GR240BG
-manual — was read as text only and is recorded without a hash. Some of these documents cover
+inspected for v0.1, and **the hashes are partial.** Of the fifteen, **thirteen carry a full
+SHA-256, GR140DG carries a 16-character prefix only, and one — the Altice Labs GR240BG
+manual — was read as text only and is held without any hash.** A prefix is not a full value and
+cannot be reconstructed; a document with no hash cannot be re-verified against a binary at all.
+Some of these documents cover
 more than one piece of equipment; the Verizon *ADD/REPAIR VMS 1100 & Media Client* sheet, for
 example, is the source for both the VMS1100 and the IPC1100. Count documents, not devices.
 

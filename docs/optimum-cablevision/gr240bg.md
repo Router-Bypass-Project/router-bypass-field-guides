@@ -439,9 +439,10 @@ model, so no item has been observed to pass.
 
 No Optimum document specific to this model was obtained.
 
-**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
-study. No installation described in this guide was performed under the
-field-verification standard.
+**Derivation statement.** This guide is a technical reference compiled from the sources
+listed in section 14; no installation described here was performed under the
+field-verification standard. Source count and retrieval state per section 14: the manufacturer manual was read as text, which is why the hardware rows are Manufacturer-confirmed; behavior remains Unresolved. None of the documents named above was inspected for the purpose of this 0.2.2 revision;
+the states recorded are those of the 0.1 conversion and section 14 is unchanged.
 
 ---
 

@@ -230,9 +230,10 @@ eligibility and the no-voice rule rest on it and are unresolved. Source 4 is hos
 another ISP (Cox) and supports only the reported S34 filter behavior. No URL is
 reproduced because none was re-verified.
 
-**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
-study. No installation described in this guide was performed under the
-field-verification standard.
+**Derivation statement.** This guide is a technical reference compiled from the sources
+listed in section 14; no installation described here was performed under the
+field-verification standard. Source count and retrieval state per section 14: none of them was opened, so every port and speed figure is a community-level report. None of the documents named above was inspected for the purpose of this 0.2.2 revision;
+the states recorded are those of the 0.1 conversion and section 14 is unchanged.
 
 ---
 

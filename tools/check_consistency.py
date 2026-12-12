@@ -54,10 +54,20 @@ COUNT_SENTENCE_RE = re.compile(
 CONVERTED_RE = re.compile(
     r"\b(?P<n>\d+)\s+(?:of\s+the\s+\d+\s+numbered\s+)?guides?\b"
     r"(?=[^.\n]{0,40}?\bconverted\b)", re.I)
-# A bare "the other 25 guides" / "25 guides have no" is checked separately.
+# "... guides have no documented installation": a remainder claim, checked
+# against total - reported by the REMAINDER pass. The uncovered pass owns the
+# "... remain untested" and "... have no firsthand evidence" phrasing.
+DOC_ABSENT_RE = re.compile(
+    r"(?:(?P<w>" + _W + r")|\b(?P<n>\d+))\s+(?:of\s+the\s+(?P<m>\d+)\s+)?"
+    r"(?:numbered\s+)?guides?\b(?=[^.\n]{0,40}\b(?:have|has)\s+no\s+documented)", re.I)
+# "N guides have no ..." - an uncovered-count claim. The verb may be separated
+# from "guides" by a qualifying clause ("guides remain untested and have no"),
+# so a bounded non-newline span is allowed before have/has.
 REMAINDER_RE = re.compile(
     r"(?:(?P<w>" + _W + r")|\b(?P<n>\d+))\s+(?:of\s+the\s+(?P<m>\d+)\s+)?"
-    r"(?:numbered\s+)?guides?\b(?=\s+(?:have|has)\s+no\b)", re.I)
+    r"(?:numbered\s+)?guides?\b"
+    r"(?=[^.\n]{0,40}(?:does\s+not|do\s+not|have\s+no\s+(?!(?:documented|firsthand))"
+    r"|has\s+no\s+(?!(?:documented|firsthand)))\b)", re.I)
 PROSE_GUIDES_RE = re.compile(
     r"(?:(?P<w>" + _W + r")|\b(?P<n>\d+))\s+(?:numbered\s+)?guides\b", re.I)
 ALL_COUNT_RE = re.compile(
@@ -65,9 +75,12 @@ ALL_COUNT_RE = re.compile(
     r"(?:source\s+|equipment\s+field\s+)?guides?\b", re.I)
 # "Twenty-five guides remain untested": a number word bound to a sentence about
 # the guides that are NOT covered by a documented installation.
+
 UNCOVERED_RE = re.compile(
-    r"(?P<w>" + _W + r")\s+(?:numbered\s+)?guides?\s+"
-    r"(?:remain\s+(?:untested|uncovered)|have\s+no\s+(?:firsthand\s+)?evidence)", re.I)
+    r"(?P<w>" + _W + r")\s+(?:numbered\s+)?guides?\b"
+    r"(?=[^.\n]{0,40}(?:remain|have|has))"
+    r"[^.\n]{0,40}?(?:remain\s+(?:untested|uncovered)"
+    r"|(?:have|has)\s+no\s+(?:firsthand\s+)?evidence)", re.I)
 STATUS_LINE_RE = re.compile(
     r"^\s*-\s+\*\*(?P<label>Converted|Not converted|Published)\s+"
     r"(?:\((?P<a>\d+) of (?P<b>\d+)\)|\((?P<a2>\d+)\))\.?\*\*")
@@ -136,7 +149,7 @@ def index_map():
     return mapping
 
 
-def release_tags():
+def release_tags(warnings=None):
     """Release tags from the PUBLIC repository, not just this checkout.
 
     A local `git tag --list` is wrong for this check: tags are created on the
@@ -144,28 +157,62 @@ def release_tags():
     the banner/release check silently inert (it reported 'newest release v0.1'
     while v0.2 was already published). We therefore union local and remote refs
     and FAIL EXPLICITLY when neither can be read, rather than skipping.
+
+    A FAILED remote read is not treated as "use local tags": a stale local
+    checkout can hold older tags than the remote and would then pass a version
+    check it should not. If ls-remote fails:
+      * with no local tags at all -> FATAL (nothing to evaluate)
+      * with only local tags     -> an explicit problem is appended and an
+                                   explicit warning names LOCAL-only verification
+    The offline case is therefore loud, never silent. Returns (tags, source)
+    where source is 'remote' or 'local-only'.
     """
-    raws = []
-    for argv in (["git", "tag", "--list"],
-                 ["git", "ls-remote", "--tags", "--refs", "origin"]):
+    def _run(argv):
         try:
             res = subprocess.run(argv, cwd=REPO, capture_output=True, check=False)
-            if res.returncode == 0:
-                raws.append(res.stdout.decode())
-        except OSError:
-            pass
-    if not raws:
-        raise SystemExit("FATAL: cannot read release tags (git tag / git ls-remote "
-                         "both failed). Refusing to pass a version check that "
-                         "could not be evaluated.")
-    blob = chr(10).join(raws)
+        except OSError as exc:
+            return None, "cannot execute %s: %s" % (" ".join(argv), exc)
+        if res.returncode != 0:
+            return None, ("%s exited %d: %s"
+                          % (" ".join(argv), res.returncode,
+                             res.stderr.decode("utf-8", "replace").strip()[:200]))
+        return res.stdout.decode("utf-8", "replace"), None
+
+    local_raw, _local_err = _run(["git", "tag", "--list"])
+    remote_raw, remote_err = _run(["git", "ls-remote", "--tags", "--refs", "origin"])
+
+    def _tagset(text):
+        s = {m.group(0) for m in re.finditer(r"v\d+\.\d+(?:\.\d+)?$", text or "", re.M)}
+        s |= {m.group(1) for m in re.finditer(r"refs/tags/(v\d+\.\d+(?:\.\d+)?)$",
+                                              text or "", re.M)}
+        return s
+
+    local_tags = _tagset(local_raw)
+    if remote_err is not None:
+        # The remote could not be read. Never silently prefer local tags.
+        if not local_tags:
+            raise SystemExit(
+                "FATAL: cannot read release tags (git tag and git ls-remote both "
+                "failed; ls-remote: %s). Refusing to pass a version check that "
+                "could not be evaluated." % remote_err)
+        msg = ("release-tag check: git ls-remote FAILED (%s) and only LOCAL tags "
+               "were available %s. A stale checkout can hold older tags than the "
+               "remote, so the version check cannot be trusted - re-run with "
+               "network access." % (remote_err, sorted(local_tags)))
+        if warnings is not None:
+            warnings.append(msg)
+        tags = sorted(local_tags,
+                      key=lambda s: tuple(int(x) for x in s[1:].split(".")))
+        return tags, "local-only"
+
+    blob = chr(10).join(t for t in (remote_raw, local_raw) if t)
     tags = {m.group(0) for m in re.finditer(r"v\d+\.\d+(?:\.\d+)?$", blob, re.M)}
     tags |= {m.group(1) for m in re.finditer(r"refs/tags/(v\d+\.\d+(?:\.\d+)?)$", blob, re.M)}
     if not tags:
         raise SystemExit("FATAL: git responded but returned no vN.N release tags. "
                          "Refusing to pass a version check that could not be "
                          "evaluated.")
-    return sorted(tags, key=lambda s: tuple(int(x) for x in s[1:].split(".")))
+    return sorted(tags, key=lambda s: tuple(int(x) for x in s[1:].split("."))), "remote"
 
 
 def vtuple(s):
@@ -250,11 +297,15 @@ def check_tables(files, problems):
 def check_changelog(problems, warnings):
     text = read(os.path.join(REPO, "CHANGELOG.md"))
     sections = {m.group(1): m.group(2) for m in CHANGELOG_HDR.finditer(text)}
-    tags = release_tags()
+    tags, source = release_tags(warnings)
     if not tags:
         problems.append("CHANGELOG.md: no release tags could be read; the release "
                         "check cannot be evaluated and must not pass silently")
         return
+    if source == "local-only":
+        problems.append("CHANGELOG.md: release-tag check ran on LOCAL tags only "
+                        "(git ls-remote failed); a stale checkout can pass a "
+                        "version check it should not. Re-run with network access")
     newest = tags[-1][1:]
     if newest not in sections:
         problems.append("CHANGELOG.md: no '## [%s] - YYYY-MM-DD' dated section; "
@@ -273,7 +324,7 @@ def check_changelog(problems, warnings):
 
 
 def check_banners(files, problems):
-    tags = release_tags()
+    tags, _source = release_tags()
     if not tags:
         return
     want = vtuple(tags[-1][1:])
@@ -299,7 +350,16 @@ def check_prose_counts(total, reported, problems):
     for p in tracked_md():
         name = rel(p).replace(os.sep, "/")
         # A sandbox copy may sit outside this repo, so compare without a prefix.
-        if not any(name == s or name.endswith("/" + s) for s in COUNT_SCOPED):
+        # A sandbox copy sits outside this repo, so match on the path suffix too
+        # ... but a bare top-level file ("README.md") has no leading slash, so
+        # the old endswith("/README.md") never matched it and the top-level
+        # README was silently exempt from every prose count check (IR-19/20).
+        # name is relative to REPO (the sandbox in tests), so compare suffixes
+        # of the relative path. A bare top-level file has no "/", so "README.md"
+        # must also match by exact suffix against COUNT_SCOPED itself.
+        if not any(name == s or name.endswith("/" + s)
+                   or s == name.split("/")[-1] and "/" not in name
+                   or name.endswith(s) for s in COUNT_SCOPED):
             continue
 
         text = read(p)
@@ -341,26 +401,48 @@ def check_prose_counts(total, reported, problems):
                 continue
             for m in UNCOVERED_RE.finditer(line):
                 n = NUMBER_WORDS.get(m.group("w").lower().replace(" ", "-"))
-                # A documented installation exists for 2 guides; a claim that
-                # only N guides are covered is only correct when N == total.
-                if n is not None and n != total:
+                # "N guides remain untested" is the uncovered count, i.e.
+                # total minus the guides with a documented installation.
+                want = total - reported
+                if n is not None and n != want:
                     problems.append("%s:%d: '%s' but %d guides have no documented "
-                                    "installation" % (name, lineno, m.group(0), total - reported))
-                skip_spans.append(m.span())
+                                    "installation (of %d; %d published from field "
+                                    "reports)"
+                                    % (name, lineno, m.group(0), want, total, reported))
+                # Claimed at the uncovered expected value: keep the generic
+                # PROSE_GUIDES pass from re-checking it against total. The span
+                # runs to the end of the line (not a fixed window) so the later
+                # "have no firsthand evidence" words are covered too.
+                skip_spans.append((m.start(), len(line)))
+            for m in DOC_ABSENT_RE.finditer(line):
+                # "... guides have no documented installation": remainder claim.
+                # Left for the generic "N guides" pass, which now compares it
+                # against total - reported; only the "of the N" form is checked
+                # here (the generic pass cannot see it as a bare remainder).
+                if m.group("m") is not None and int(m.group("m")) != total:
+                    problems.append("%s:%d: '%s' but the index lists %d guides"
+                                    % (name, lineno, m.group(0), total))
             for m in ALL_COUNT_RE.finditer(line):
                 n = int(m.group("n"))
                 if n != total:
                     problems.append("%s:%d: '%s' but the index lists %d"
                                     % (name, lineno, m.group(0), total))
             for m in REMAINDER_RE.finditer(line):
+                # Claimed here, so the generic PROSE_GUIDES pass below must not
+                # re-check the same span against the WRONG expected value (total
+                # rather than total - reported). IR-19's "... have no" case is
+                # exactly the one that was double-checked and mis-flagged.
+                skip_spans.append(m.span())
                 n = _num(m)
                 if m.group("m") is not None and int(m.group("m")) != total:
                     problems.append("%s:%d: '%s' but the index lists %d guides"
                                     % (name, lineno, m.group(0), total))
                 elif n is not None and n != total - reported:
-                    problems.append("%s:%d: '%s' but the index lists %d guides "
-                                    "(%d published from field reports)"
-                                    % (name, lineno, m.group(0), total, 2))
+                    problems.append("%s:%d: '%s' but %d guides have no documented "
+                                    "installation (of %d; %d published from field "
+                                    "reports)"
+                                    % (name, lineno, m.group(0), total - reported,
+                                       total, reported))
             for m in COUNT_SENTENCE_RE.finditer(line):
                 n = _num(m)
                 want = total - reported if m.group("verb").lower() == "converted" else reported
@@ -377,15 +459,18 @@ def check_prose_counts(total, reported, problems):
                                     % (name, lineno, n, total - reported))
                 skip_spans.append(m.span())
             for m in PROSE_GUIDES_RE.finditer(line):
-                n = _num(m)
-                # An overlap with a claim already checked at a different
-                # expected value ("N ... converted" -> total - reported, "N guides
-                # remain untested" -> total - reported) is skipped here.
+                # A bare "N guides" claim may be a total OR an uncovered count:
+                # accept it when it equals either, and report the derived
+                # uncovered figure in the diagnostic (IR-19/IR-20).
                 if any(s <= m.start() < e for s, e in skip_spans):
                     continue
-                if n is not None and n != total:
-                    problems.append("%s:%d: '%s' but the index lists %d guides"
-                                    % (name, lineno, m.group(0), total))
+                n = _num(m)
+                if n is not None and n not in (total, total - reported):
+                    problems.append("%s:%d: '%s' but %d guides have no documented "
+                                    "installation (of %d; %d published from field "
+                                    "reports)"
+                                    % (name, lineno, m.group(0), total - reported,
+                                       total, reported))
 
 
 def guide_h1(path):
@@ -435,20 +520,74 @@ def check_register(guides, mapping, problems):
         body = re.sub(r"^\| *`?\[[A-Za-z ().-]+\]`? *\|.*$", "", body, flags=re.M)
         names = ["Manufacturer-confirmed", "Field-verified",
                  "Independently corroborated", "Community-reported", "Unresolved"]
-        # Drop the Corroborated position so the tuple lines up with the row.
-        full = [body.count("[%s]" % m) for m in names]
-        return (full[0], full[1], full[3], full[4])
+        # All five positions, in canonical order, including Corroborated.
+        return tuple(body.count("[%s]" % m) for m in names)
 
+    # The register table is located by its header line, so a malformed row can
+    # be distinguished from prose that merely starts with a pipe.
+    reg_lines = text.splitlines()
+    hdr_idx = next((i for i, ln in enumerate(reg_lines)
+                    if re.match(r"^\|\s*Guide\s*\|", ln)), None)
     reg_counts = {}
-    for line in text.splitlines():
-        cells = [c.strip() for c in split_row(line)]
-        if len(cells) < 5:
-            continue
-        if not all(re.fullmatch(r"-?\d+", c) for c in cells[1:5]):
-            continue
-        # Register rows carry four numeric columns: Manufacturer, Field,
-        # Community, Unresolved. "Independently corroborated" is not shown.
-        reg_counts[_norm(cells[0])] = tuple(int(c) for c in cells[1:5])
+    if hdr_idx is not None:
+        header = [c.strip() for c in split_row(reg_lines[hdr_idx])]
+        corr_idx = next((i for i, c in enumerate(header)
+                         if "Independently corroborated" in c), None)
+        has_corr = corr_idx is not None
+        # Numeric columns are every header column after the label except the
+        # field-reports column.
+        num_cols = [i for i, c in enumerate(header)
+                    if i > 0 and "field report" not in c.lower()]
+        for ln in reg_lines[hdr_idx + 1:]:
+            if not ln.strip().startswith("|"):
+                break
+            cells = [c.strip() for c in split_row(ln)]
+            if all(re.fullmatch(r":?-{3,}:?", c) for c in cells if c):
+                continue  # the |---| separator row
+            if len(cells) < 2:
+                continue
+            label = cells[0]
+            vals, malformed = {}, []
+            for ci in num_cols:
+                cell = cells[ci] if ci < len(cells) else ""
+                if re.fullmatch(r"-?\d+", cell):
+                    vals[ci] = int(cell)
+                else:
+                    malformed.append((ci, cell))
+            if malformed:
+                # A data row (non-empty label) with a non-integer count cell
+                # used to be skipped silently. That let a malformed row pass.
+                if _norm(label):
+                    problems.append(
+                        "docs/UNRESOLVED-REGISTER.md: row '%s' has non-numeric "
+                        "count cell(s) %s; a malformed register row must not be "
+                        "skipped" % (label, malformed))
+                continue
+            key = _norm(label)
+            if key in reg_counts:
+                problems.append(
+                    "docs/UNRESOLVED-REGISTER.md: duplicate register row label "
+                    "'%s' (normalised '%s'); two rows cover the same guide and "
+                    "the second would silently overwrite the first" % (label, key))
+            if has_corr:
+                # Columns are (label, M, F, C, Cr, U, reports) by header.
+                five = (vals[num_cols[0]], vals[num_cols[1]], vals[num_cols[2]],
+                        vals[num_cols[3]], vals[num_cols[4]])
+            else:
+                # Columns are (label, M, F, C, U, reports): Corroborated is
+                # absent, recorded as None so the check can call it out.
+                five = (vals[num_cols[0]], vals[num_cols[1]], None,
+                        vals[num_cols[2]], vals[num_cols[3]])
+            reg_counts[key] = five
+
+    def five_dim(row):
+        # Render a register row for an error message; a missing Corroborated
+        # value is shown as 'n/a' rather than Python's None.
+        return tuple("n/a" if v is None else v for v in row)
+
+    # A row whose Corroborated cell is absent (register not yet regenerated)
+    # carries None there: compare the four shared columns and flag the gap.
+    unmatched = set(reg_counts)
 
     for g in guides:
         relpath = os.path.relpath(g, os.path.join(REPO, "docs")).replace("\\", "/")
@@ -472,13 +611,39 @@ def check_register(guides, mapping, problems):
                 break
         if hit is None:
             continue
+        unmatched.discard(hit)
 
         actual = _measured(g)
-        if actual != reg_counts[hit]:
+        stored = reg_counts[hit]
+        if stored[2] is None:
+            # No Corroborated column in the register. Compare the four shared
+            # columns; a nonzero corroborated count cannot be validated through
+            # the register and is reported explicitly.
+            if (actual[0], actual[1], actual[3], actual[4]) != (stored[0], stored[1], stored[3], stored[4]):
+                problems.append(
+                    "docs/UNRESOLVED-REGISTER.md: row '%s' says %s but the guide "
+                    "body measures %s (Manufacturer, Field, Corroborated, "
+                    "Community, Unresolved)" % (hit, five_dim(stored), actual))
+            elif actual[2]:
+                problems.append(
+                    "docs/UNRESOLVED-REGISTER.md: row '%s' has no Independently-"
+                    "corroborated column but the guide body measures %d such "
+                    "marker(s); they are unvalidated. Regenerate the register "
+                    "with tools/rewrite_register.py" % (hit, actual[2]))
+            continue
+        if actual != stored:
             problems.append(
                 "docs/UNRESOLVED-REGISTER.md: row '%s' says %s but the guide "
                 "body measures %s (Manufacturer, Field, Corroborated, "
-                "Community, Unresolved)" % (hit, reg_counts[hit], actual))
+                "Community, Unresolved)" % (hit, stored, actual))
+
+    # A register row that matched no guide is leftover coverage (usually a
+    # guide deleted or renamed). Report it rather than leaving it inert.
+    for key in sorted(unmatched):
+        if any("fg" in key for _ in [0]) and re.search(r"\(fg\d{3}\)", key):
+            problems.append(
+                "docs/UNRESOLVED-REGISTER.md: row '%s' matches no guide file; "
+                "re-run tools/rewrite_register.py" % key)
 
 
 
@@ -557,7 +722,7 @@ def main():
         for p in problems:
             print("FAIL " + p)
         if not problems:
-            tags = release_tags()
+            tags, _source = release_tags()
             print("Consistency checks clean: %d markdown files, %d guides in the "
                   "index, %d guide files, newest release %s."
                   % (len(files), total, len(guides), tags[-1] if tags else "none"))

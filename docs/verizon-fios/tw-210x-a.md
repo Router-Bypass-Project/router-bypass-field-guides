@@ -27,7 +27,8 @@ is not met. Every numbered step is therefore published at community level.
 
 | Item | Detail | Classification |
 |---|---|---|
-| Manufacturer | Verizon (supplied) | `[Community-reported]` |
+| Supplier | Verizon (supplies the ONT) | `[Community-reported]` |
+| Manufacturer | **Not established** — Verizon supplies the ONT, but nothing here establishes who builds it | `[Unresolved]` |
 | Model | TW-210X-A | `[Community-reported]` |
 | Device class | Optical network terminal (ONT); fibre to Ethernet | `[Community-reported]` |
 | Routing / Wi-Fi / DHCP | None; the customer router provides all three | `[Community-reported]` |
@@ -58,7 +59,9 @@ Verizon and is not exposed to the customer. It is not reachable through the ONT'
 interface, and the customer router cannot read it.
 
 Whether any behaviour in this guide is firmware-dependent is therefore not answerable from
-the customer side. Treat the procedure as version-independent until evidence says otherwise.
+the customer side, and firmware dependence is **Unknown**. Nothing in this guide establishes
+firmware independence: the one documented installation ran an unrecorded firmware, so treat the
+procedure as **unverified against any specific version.** `[Unresolved]`
 
 ---
 
@@ -155,8 +158,9 @@ unresolved and should not be inferred.** [Unresolved]
 | PPPoE | Not used | `[Community-reported]` |
 | Link speed observed | 10 GbE on the router WAN port | `[Community-reported]` |
 
-A router without a 10 GbE WAN port will still work; it will simply negotiate lower. The
-10 GbE figure is what was observed, not a requirement.
+Only a 10 GbE WAN port was observed working on this ONT. A slower WAN port is **untested** on
+this ONT and may or may not negotiate; this guide does not promise compatibility at a lower link
+speed. `[Unresolved]` The 10 GbE figure is what was observed, not a requirement.
 
 ---
 
@@ -174,11 +178,14 @@ inferred from other Fios equipment. Do not assume TV or voice behaves the same w
 A successful installation shows:
 
 1. Router WAN interface holds a public IPv4 address
-2. WAN link negotiates at the expected speed for the tier
-3. Internet reachable without NAT traversal problems
-4. Speed test consistent with the subscribed tier
+2. Internet reachable without NAT traversal problems
+3. WAN link negotiated at the expected speed (link speed, not throughput)
+4. Router WAN link up at 10 GbE on the port observed here
 
-Items 1 through 4 were confirmed on the documented installation.
+Items 1 through 4 were confirmed on the documented installation. **Throughput was not an
+acceptance criterion**: the logged speed figures (section 6.3) exceeded the nominal tier and
+remain unexplained, so they were inconsistent with the tier and are recorded as an open question,
+not a check that passed.
 
 ---
 
@@ -186,9 +193,12 @@ Items 1 through 4 were confirmed on the documented installation.
 
 `[Unresolved]` — no rollback has been performed or documented.
 
-Because no ISP-side change was made to enable this configuration, there is nothing customer-
-side to roll back. Reverting would mean reinstating a Verizon router, which is a Verizon-side
-action. Whether that requires a new provisioning step is unresolved.
+No ISP-side configuration change was needed to enable this deployment, but the customer-side
+change is the router itself: a customer-owned router replaced the Verizon-supplied arrangement at
+the ONT handoff. Rollback may therefore involve **both** a customer-side router swap **and**
+possible ISP re-provisioning: reinstating a Verizon router may require Verizon to re-provision the
+ONT / serial binding, and whether that step is needed is `[Unresolved]`. Do not assume rollback is
+a single customer-side action.
 
 ---
 
@@ -225,7 +235,7 @@ action. Whether that requires a new provisioning step is unresolved.
 | Field-verified | 0 | none |
 | Independently corroborated | 0 | none |
 | Community-reported | 19 | Section 1 (6), Section 4 (6), Section 5 (1), Section 7 (6) |
-| Unresolved | 6 | Section 1 (3), Section 6 (1), Section 8 (1), Section 10 (1) |
+| Unresolved | 10 | Section 1 (4), Section 3 (1), Section 6 (1), Section 7 (1), Section 8 (1), Section 10 (2) |
 
 ## 14. Source citations
 

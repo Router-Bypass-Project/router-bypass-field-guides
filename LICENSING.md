@@ -33,7 +33,13 @@ terms below by submitting them. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 The reason is licensing, not quality. Many useful equipment photographs are licensed **CC BY-SA**, which is a share-alike license. Share-alike is viral: incorporating CC BY-SA material into a work and distributing that work may require the *combined* work to be licensed under compatible share-alike terms.
 
-That would conflict with this project's CC BY 4.0 license, which deliberately carries no share-alike obligation so that the material can be adopted freely — including commercially — by practitioners and managed-service providers.
+That would conflict with this project's CC BY 4.0 license. **CC BY 4.0 is an attribution license,
+not a share-alike license.** It requires that credit be given, but it places **no** obligation on
+derivative works: someone who adapts this material may license their adaptation however they wish
+(including under a share-alike or proprietary license) as long as attribution is given to this
+project. A CC BY-SA work, by contrast, would force a combined work under compatible share-alike
+terms. Mixing a virally-licensed image into this corpus could therefore impose an obligation the
+project's own license does not, which is why the decision is to keep the two separate.
 
 **Resolution of the conflict is deferred, not avoided.** Before any third-party photography is added:
 

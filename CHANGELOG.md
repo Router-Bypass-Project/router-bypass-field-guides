@@ -12,6 +12,62 @@ No unreleased changes.
 
 ---
 
+## [0.2.2] - 2026-12-11
+
+Maintenance cycle 001 — accuracy and community-readiness remediation. Every change below
+corrects wording or a check; no new equipment guide or research is added, and neither
+documented working installation's facts are altered.
+
+#### Correction to a historical entry
+
+- **`[0.1]` understated the hash split.** The 0.1 *Evidence state at release* entry
+  described 15 documents as 13 hashed plus one text-only (GR240BG) with no hash, which
+  leaves one document unaccounted for. The reason is that **GR140DG was recorded with a
+  16-character SHA-256 prefix only**, not a full value — that state was omitted from the
+  0.1 wording. The accurate split of the same 15 documents is **13 full SHA-256 / 1 prefix
+  only (GR140DG) / 1 none (GR240BG)**. The 0.1 section is a historical release record and
+  is left as published; this note supplies the missing detail.
+
+#### Fixed (accuracy)
+
+- `ubc1338.md` — DMZ-host is now explained as **not** equivalent to bridge mode (the
+  gateway keeps the public address and NATs; bridge mode removes that). Same-subnet
+  public IPv4 on both WANs downgraded to *strongly suggestive, not definitive*.
+- `ubc1338.md` and FR-001 — the coax-vs-IP television statement is limited to the one
+  documented installation rather than asserted as a universal mechanism.
+- `ubc1338.md` — removed the guarantee that removing the data gateway cannot affect voice;
+  survival of a full removal is now Unresolved and must be confirmed with the ISP.
+- `tw-210x-a.md` — firmware independence removed; firmware dependence is Unknown.
+  Acceptance item 4 corrected to link speed (throughput was inconsistent with the tier and
+  is not an acceptance criterion). Rollback now states both a customer-side router swap and
+  possible ISP re-provisioning may be involved. A non-10 GbE WAN port is recorded as
+  untested, not "will negotiate lower". Manufacturer split from Supplier (manufacturer not
+  established).
+- `sagemcom-5260cv.md` — derivation statement names the cited sources and states none was
+  inspected for the guide.
+- `EQUIPMENT-INDEX.md` — FG013 category corrected to "Router (not a modem)"; FG027
+  Manufacturer set to "not established" (Verizon is the supplier). Sub-model note corrected
+  from "six" to four rows across FG016 and FG018.
+- `README.md` — "No warranty" no longer claims no procedure has been tested; submission
+  section now states GitHub issues are public on submission, before review. Corrected the
+  "eleven" no-Manufacturer-confirmed count to twelve.
+- `CONTRIBUTING.md` — explicit welcome for incomplete firsthand reports.
+- `LICENSING.md` — CC BY 4.0 clarified as attribution, **not** share-alike.
+- `sources/README.md` — introduction now states the 13 / 1-prefix / 1-none hash split.
+
+#### Fixed (tooling)
+
+- `tools/check_consistency.py` — C2/C3 now **fail** when `git ls-remote` cannot be read and
+  only local tags exist, instead of silently trusting a stale checkout (offline case emits
+  an explicit warning naming local-only verification). Remainder-count messages use the
+  derived reported value; duplicated register row labels fail; malformed numeric register
+  rows fail instead of being skipped; Independently-corroborated markers are validated.
+- `tools/rewrite_register.py` — emits an `Independently corroborated` column and is backed by
+  the new validator check.
+- `tools/test_validators.py` — regression tests added for each of the above.
+
+---
+
 ## [0.2.1] - 2026-12-11
 
 Documentation and validation improvements. No guide content changed: every

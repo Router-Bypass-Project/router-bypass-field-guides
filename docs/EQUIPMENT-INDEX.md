@@ -12,10 +12,10 @@ FG027, are marked **published**: written directly from firsthand field reports.
 The guides were converted to this format in successive batches, and the conversion
 history is recorded in [`CHANGELOG.md`](../CHANGELOG.md). Conversion notes:
 
-- **Optimum cable modems and gateways (FG012-FG018).** Six sub-model rows were added:
-  UBC1322AA / BA for the documented MoCA split in FG016, and SURFboard S33 / S34 for
-  FG018. A sub-model row is added only where the source names a variant with a
-  different capability, not for every suffix seen in the field.
+- **Optimum cable modems and gateways (FG012-FG018).** Four sub-model rows were added
+  across two guides: UBC1322AA and UBC1322BA for the documented MoCA split in FG016, and
+  SURFboard S33 and S34 for FG018. A sub-model row is added only where the source names a
+  variant with a different capability, not for every suffix seen in the field.
 - **Optimum legacy television and fiber gateways (FG019, FG021, FG022).** No
   sub-model rows were added: the source names a Samsung HD set-top family and a
   Scientific Atlanta family including an SA8300, and the two gateway manuals do not
@@ -57,7 +57,7 @@ sources give them; where a designation is a marketing name rather than a unique 
 | FG010c | Verizon | Stream TV MoCA adapter (designation unverified) | covered by `docs/verizon-fios/fios-tv-plus.md` | Verizon Fios | Wired endpoint adapter | sub-model of FG010 |
 | FG011 | ARRIS | [TM1602G](optimum-cablevision/tm1602g.md) | `docs/optimum-cablevision/tm1602g.md` | Optimum | Cable modem | converted |
 | FG012 | ARRIS | [TM3402](optimum-cablevision/tm3402.md) | `docs/optimum-cablevision/tm3402.md` | Optimum | Cable modem | converted |
-| FG013 | Sagemcom | [F@st 5260CV](optimum-cablevision/sagemcom-5260cv.md) | `docs/optimum-cablevision/sagemcom-5260cv.md` | Optimum | Cable modem / gateway | converted |
+| FG013 | Sagemcom | [F@st 5260CV](optimum-cablevision/sagemcom-5260cv.md) | `docs/optimum-cablevision/sagemcom-5260cv.md` | Optimum | Router (not a modem) | converted |
 | FG014 | ARRIS | [TG1672G](optimum-cablevision/tg1672g.md) | `docs/optimum-cablevision/tg1672g.md` | Optimum | Cable gateway | converted |
 | FG015 | Ubee | [UBC1319](optimum-cablevision/ubc1319.md) | `docs/optimum-cablevision/ubc1319.md` | Optimum | Cable gateway | converted |
 | FG016 | Ubee | [UBC1322](optimum-cablevision/ubc1322.md) | `docs/optimum-cablevision/ubc1322.md` | Optimum | Cable gateway | converted |
@@ -75,7 +75,7 @@ sources give them; where a designation is a marketing name rather than a unique 
 | FG024 | Optimum | [Gateway 6 (coax and fiber)](optimum-cablevision/gateway-6.md) | `docs/optimum-cablevision/gateway-6.md` | Optimum | Gateway | converted |
 | FG025 | Optimum | [Fiber Gateway 6 Max](optimum-cablevision/gateway-6-max.md) | `docs/optimum-cablevision/gateway-6-max.md` | Optimum | Fiber gateway | converted |
 | FG026 | Ubee | [UBC1338](optimum-cablevision/ubc1338.md) | `docs/optimum-cablevision/ubc1338.md` | Optimum | Cable gateway | published |
-| FG027 | Verizon | [TW-210X-A ONT](verizon-fios/tw-210x-a.md) | `docs/verizon-fios/tw-210x-a.md` | Verizon Fios | ONT | published |
+| FG027 | Not established (Verizon-supplied) | [TW-210X-A ONT](verizon-fios/tw-210x-a.md) | `docs/verizon-fios/tw-210x-a.md` | Verizon Fios | ONT | published |
 ---
 
 ## Status notes

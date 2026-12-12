@@ -100,8 +100,12 @@ def existing_rows():
     out = {}
     for line in text[start:end].splitlines()[2:]:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        # The field-reports value is the LAST cell. Indexing a fixed position
+        # broke when the corroborated column shifted the table from 6 to 7
+        # cells: the "preserved" value was then a count, and every guide's
+        # field-report figure ballooned. Read the tail cell instead.
         if len(cells) >= 6:
-            out[cells[0].lower()] = (cells[0], cells[5])
+            out[cells[0].lower()] = (cells[0], cells[-1])
     return out
 
 
@@ -174,21 +178,31 @@ def main():
     for fg, index_label, path in guides:
         label = label_for(fg, index_label, prior, path)
         c = counts(path)
-        rows.append((label, "%d | %d | %d | %d" % (
+        rows.append((label, "%d | %d | %d | %d | %d" % (
             c["Manufacturer-confirmed"], c["Field-verified"],
-            c["Community-reported"], c["Unresolved"]),
+            c["Independently corroborated"], c["Community-reported"],
+            c["Unresolved"]),
             field_reports_for(fg, label, prior, published)))
     text = open(REGISTER, encoding="utf-8").read()
     start = text.index("| Guide |")
     end = text.index("\n\n", start)
     old_table = text[start:end]
+    # The row count is read from the existing table's first cell column only, so
+    # a column added by this same rewrite (the corroborated column) does not make
+    # every row look malformed and abort the shrink check.
+    old_rows = 0
+    for idx, line in enumerate(old_table.splitlines()):
+        if idx < 2:
+            continue
+        if not line.strip().startswith("|"):
+            break
+        old_rows += 1
     body = "\n".join("| %s | %s | %s |" % (label, rest, fr)
                       for label, rest, fr in rows)
-    table = ("| Guide | Manufacturer-confirmed | Field-verified | Community-reported | "
-             "Unresolved | Field reports |\n"
-             "|---|---|---|---|---|---|\n" + body)
+    table = ("| Guide | Manufacturer-confirmed | Field-verified | Independently corroborated | "
+             "Community-reported | Unresolved | Field reports |\n"
+             "|---|---|---|---|---|---|---|\n" + body)
 
-    old_rows = len(old_table.splitlines()) - 2
     if len(rows) < old_rows:
         sys.stderr.write("REFUSING: %d rows would replace %d; coverage must not shrink.\n"
                          % (len(rows), old_rows))

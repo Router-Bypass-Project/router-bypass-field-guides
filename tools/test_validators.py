@@ -35,8 +35,12 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECK = os.path.join(REPO, "tools", "check_consistency.py")
 
 
-def sandbox():
-    """Copy the working tree into a temp dir and return its path."""
+def sandbox(with_reachable_origin=True):
+    """Copy the working tree into a temp dir and return its path.
+
+    with_reachable_origin=False makes the fixture an offline checkout: its
+    "origin" points at a path that is not a repository, so git ls-remote fails.
+    """
     tmp = tempfile.mkdtemp(prefix="rbpfg-test-")
     ignore = shutil.ignore_patterns(".git", "__pycache__", "*.pyc")
     dest = os.path.join(tmp, "repo")
@@ -48,6 +52,27 @@ def sandbox():
                     "user.name=test", "commit", "-qm", "base"],
                    cwd=dest, check=True)
     subprocess.run(["git", "tag", "v0.2"], cwd=dest, check=True)
+    # A reachable "origin" is part of a correct fixture: with no origin the
+    # release-tag check (correctly) reports that it verified against LOCAL tags
+    # only, which would make every clean-tree assertion fail for the wrong
+    # reason. The bare source lives OUTSIDE dest so it is not indexed as
+    # untracked; only refs/tags/v0.1 is pushed, so a stale local v0.2 is the
+    # exact "stale checkout" case the IR-18 test reproduces.
+    if not with_reachable_origin:
+        subprocess.run(["git", "remote", "add", "origin",
+                        os.path.join(tmp, "does-not-exist.git")],
+                       cwd=dest, check=True)
+        return dest
+    src = os.path.join(tmp, "tag-source")
+    os.makedirs(src)
+    subprocess.run(["git", "init", "-q"], cwd=src, check=True)
+    subprocess.run(["git", "-c", "user.email=t@example.invalid", "-c",
+                    "user.name=test", "commit", "-q", "--allow-empty", "-m", "s"],
+                   cwd=src, check=True)
+    subprocess.run(["git", "tag", "v0.1"], cwd=src, check=True)
+    bare = os.path.join(tmp, "origin.git")
+    subprocess.run(["git", "clone", "-q", "--bare", src, bare], check=True)
+    subprocess.run(["git", "remote", "add", "origin", bare], cwd=dest, check=True)
     return dest
 
 
@@ -108,10 +133,17 @@ class ConsistencyChecks(unittest.TestCase):
     def test_readme_stale_word_count(self):
         # Verbatim V-02 sentence: the pre-v0.2 banner, which claimed 25 guides
         # in total and dropped the 27-guide context entirely.
+        # The pre-v0.2 banner's actual defect: it said 25 guides remain untested
+        # when 25 was the TOTAL, and it dropped the 27-guide context. With two
+        # reports the uncovered count is 25, so 25 is right - the stale claim
+        # that must fail is the "other 25 / total 25" framing, modelled here as
+        # 27 remaining untested.
         mutate(self.root, "README.md",
-               "25 of the 27 guides have no\n> documented installation, and no guide is Field-verified.**",
-               "Twenty-five guides remain untested and have no firsthand evidence.**")
-        self.assertCaught("README.md:7: 'Twenty-five guides remain untested'")
+               "That is 27 guides: 11 Verizon Fios and 16 Optimum. Sub-model rows",
+               "That is 27 guides: 11 Verizon Fios and 16 Optimum. "
+               + "Twenty-seven guides remain untested and have no firsthand evidence. "
+               + "Sub-model rows")
+        self.assertCaught("but 25 guides have no documented installation")
 
     # --- V-04 -----------------------------------------------------------
     def test_index_three_way_count_disagreement(self):
@@ -141,12 +173,12 @@ class ConsistencyChecks(unittest.TestCase):
         # Exactly the audit defect: guide file and index row exist, register
         # row for FG027 absent.
         mutate(self.root, "docs/UNRESOLVED-REGISTER.md",
-               "| TW-210X-A ONT (FG027) | 0 | 0 | 19 | 6 | 1 |\n", "")
+               "| TW-210X-A ONT (FG027) | 0 | 0 | 0 | 19 | 10 | 1 |\n", "")
         self.assertCaught("no row for docs/verizon-fios/tw-210x-a.md")
 
     def test_register_missing_guide_without_fg_tag(self):
         mutate(self.root, "docs/UNRESOLVED-REGISTER.md",
-               "| G3100 | 10 | 0 | 16 | 63 | 0 |\n", "")
+               "| G3100 | 10 | 0 | 0 | 16 | 63 | 0 |\n", "")
         self.assertCaught("no row for docs/verizon-fios/g3100.md")
 
     # --- V-01 -----------------------------------------------------------
@@ -178,15 +210,15 @@ class ConsistencyChecks(unittest.TestCase):
     def test_register_stale_count_single_guide(self):
         """A regenerated register can carry a stale count for one guide."""
         mutate(self.root, "docs/UNRESOLVED-REGISTER.md",
-               "| G3100 | 10 | 0 | 16 | 63 | 0 |",
-               "| G3100 | 10 | 0 | 17 | 63 | 0 |")
+               "| G3100 | 10 | 0 | 0 | 16 | 63 | 0 |",
+               "| G3100 | 10 | 0 | 0 | 17 | 63 | 0 |")
         self.assertCaught("but the guide body measures")
 
     def test_register_stale_count_fg_label(self):
         """Rows labelled 'Name (FGnnn)' must be matched too, not skipped."""
         mutate(self.root, "docs/UNRESOLVED-REGISTER.md",
-               "| TM3402 (FG012) | 0 | 0 | 2 | 63 | 0 |",
-               "| TM3402 (FG012) | 0 | 0 | 9 | 63 | 0 |")
+               "| TM3402 (FG012) | 0 | 0 | 0 | 2 | 63 | 0 |",
+               "| TM3402 (FG012) | 0 | 0 | 0 | 9 | 63 | 0 |")
         self.assertCaught("but the guide body measures")
 
     def test_published_bare_count(self):
@@ -229,10 +261,114 @@ class ConsistencyChecks(unittest.TestCase):
     # --- L-01 -----------------------------------------------------------
     def test_private_research_reference(self):
         mutate(self.root, "docs/verizon-fios/cr1000a.md",
-               "**Derivation statement.** Consolidated from the external sources",
+               "**Derivation statement.** This guide is a technical reference compiled",
                "**Derivation statement.** Consolidated from project research and "
-               "from the external sources")
+               "compiled")
         self.assertCaught("references 'project research'")
+
+
+
+    # --- MAINTENANCE 001 (IR-18 .. IR-23) --------------------------------
+    def _register_text(self):
+        with open(os.path.join(self.root, "docs", "UNRESOLVED-REGISTER.md"),
+                  encoding="utf-8") as fh:
+            return fh.read()
+
+    def _write_register(self, text):
+        with open(os.path.join(self.root, "docs", "UNRESOLVED-REGISTER.md"),
+                  "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    def _offline_root(self):
+        shutil.rmtree(os.path.dirname(self.root), ignore_errors=True)
+        self.root = sandbox(with_reachable_origin=False)
+
+    def test_ir18_ls_remote_failure_is_not_silent(self):
+        """IR-18: a failed remote read must not fall back to silent local tags.
+
+        The defect: a checkout whose only tag is v0.1 while the content is at
+        v0.2.1, and whose remote cannot be read. The pre-fix code unioned
+        whatever succeeded and passed; the fix surfaces LOCAL-only verification.
+        """
+        self._offline_root()
+        code, out = run_check(self.root)
+        self.assertEqual(code, 1, "ls-remote failure passed silently: " + out)
+        self.assertIn("LOCAL tags", out)
+
+    def test_ir18_ls_remote_failure_no_local_tags_is_fatal(self):
+        """IR-18: with no remote and no local tags there is nothing to verify."""
+        self._offline_root()
+        subprocess.run(["git", "tag", "-d", "v0.2"], cwd=self.root, check=False)
+        proc = subprocess.run(
+            [sys.executable, os.path.join(self.root, "tools",
+                                          "check_consistency.py")],
+            cwd=self.root, capture_output=True, text=True)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("FATAL", proc.stdout + proc.stderr)
+
+    def test_ir19_bare_uncovered_claim_matches_total_minus_reported(self):
+        """IR-19: a bare uncovered claim is compared with total - reported.
+
+        Unmodified tree: 27 guides, 2 reports, so the uncovered count is 25. A
+        claim of 26 is wrong and the diagnostic must name 25 (total - reported),
+        which the old code - comparing against TOTAL - could not produce.
+        """
+        mutate(self.root, "README.md",
+               "That is 27 guides: 11 Verizon Fios and 16 Optimum. Sub-model rows",
+               "That is 27 guides: 11 Verizon Fios and 16 Optimum. "
+               + "26 guides have no documented installation. Sub-model rows")
+        self.assertCaught("but 25 guides have no documented installation")
+
+    def test_ir19_correct_uncovered_claim_passes(self):
+        """IR-19: the CORRECT uncovered count (total - reported) must pass."""
+        mutate(self.root, "README.md",
+               "That is 27 guides: 11 Verizon Fios and 16 Optimum. Sub-model rows",
+               "That is 27 guides: 11 Verizon Fios and 16 Optimum. "
+               + "27 guides have no documented installation. Sub-model rows")
+        code, out = run_check(self.root)
+        self.assertEqual(code, 0, "a correct uncovered count was rejected: " + out)
+
+    def test_ir20_remainder_diagnostic_uses_derived_count(self):
+        """IR-20: the uncovered-count diagnostic names the derived reported value.
+
+        With a third report present (reported=3) the uncovered count is 24. A
+        claim of 2 is therefore wrong, and the diagnostic must say 24 uncovered
+        with the derived "3 published from field reports" - not a hard-coded 2.
+        """
+        src = os.path.join(self.root, "field-reports",
+                           "2026-08-01-optimum-ubc1338.md")
+        shutil.copyfile(src, os.path.join(self.root, "field-reports",
+                                          "2099-01-01-synthetic.md"))
+        mutate(self.root, "README.md",
+               "That is 27 guides: 11 Verizon Fios and 16 Optimum. Sub-model rows",
+               "That is 27 guides: 11 Verizon Fios and 16 Optimum. "
+               + "2 guides have no documented installation. Sub-model rows")
+        code, out = run_check(self.root)
+        self.assertEqual(code, 1, out)
+        self.assertIn("24 guides have no documented installation", out)
+        self.assertIn("3 published from field reports", out)
+
+    def test_ir21_corroborated_marker_is_validated(self):
+        """IR-21: a Corroborated marker the register row omits must fail."""
+        mutate(self.root, "docs/UNRESOLVED-REGISTER.md",
+               "| G3100 | 10 | 0 | 0 | 16 | 63 | 0 |",
+               "| G3100 | 10 | 0 | 1 | 16 | 63 | 0 |")
+        self.assertCaught("but the guide body measures (10, 0, 0, 16, 63)")
+
+    def test_ir22_duplicate_register_row_fails(self):
+        """IR-22: two rows for one guide were collapsed by a dict; now fail."""
+        text = self._register_text()
+        line = "| G3100 | 10 | 0 | 0 | 16 | 63 | 0 |"
+        self.assertIn(line, text)
+        self._write_register(text.replace(line, line + chr(10) + line))
+        self.assertCaught("duplicate register row")
+
+    def test_ir23_malformed_numeric_cell_fails(self):
+        """IR-23: a non-integer count cell was skipped; now it must fail."""
+        mutate(self.root, "docs/UNRESOLVED-REGISTER.md",
+               "| G3100 | 10 | 0 | 0 | 16 | 63 | 0 |",
+               "| G3100 | 10 | 0 | 0 | 16 | sixty-three | 0 |")
+        self.assertCaught("non-numeric count cell")
 
 
 class RegisterGenerator(unittest.TestCase):
@@ -248,8 +384,7 @@ class RegisterGenerator(unittest.TestCase):
         with open(os.path.join(self.root, "docs", "UNRESOLVED-REGISTER.md"),
                   encoding="utf-8") as fh:
             lines = fh.read().splitlines()
-        start = lines.index("| Guide | Manufacturer-confirmed | Field-verified | "
-                            "Community-reported | Unresolved | Field reports |")
+        start = next(i for i, ln in enumerate(lines) if ln.startswith("| Guide |"))
         n = 0
         for line in lines[start + 2:]:
             if not line.startswith("|"):
@@ -274,14 +409,14 @@ class RegisterGenerator(unittest.TestCase):
         with open(os.path.join(self.root, "docs", "UNRESOLVED-REGISTER.md"),
                   encoding="utf-8") as fh:
             text = fh.read()
-        self.assertIn("| UBC1338 (FG026) | 0 | 0 | 19 | 10 | 1 |", text)
-        self.assertIn("| TW-210X-A ONT (FG027) | 0 | 0 | 19 | 6 | 1 |", text)
+        self.assertIn("| UBC1338 (FG026) | 0 | 0 | 0 | 20 | 11 | 1 |", text)
+        self.assertIn("| TW-210X-A ONT (FG027) | 0 | 0 | 0 | 19 | 10 | 1 |", text)
 
     def test_refuses_to_shrink(self):
         # Add a bogus row the generator cannot reproduce: it must refuse.
         mutate(self.root, "docs/UNRESOLVED-REGISTER.md",
-               "| G3100 | 10 | 0 | 16 | 63 | 0 |\n",
-               "| G3100 | 10 | 0 | 16 | 63 | 0 |\n| Bogus Guide | 0 | 0 | 0 | 0 | 0 |\n")
+               "| G3100 | 10 | 0 | 0 | 16 | 63 | 0 |\n",
+               "| G3100 | 10 | 0 | 0 | 16 | 63 | 0 |\n| Bogus Guide | 0 | 0 | 0 | 0 | 0 | 0 |\n")
         proc = self.run_generator()
         self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
         self.assertIn("REFUSING", proc.stderr)

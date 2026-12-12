@@ -36,6 +36,13 @@ Record: exact model, hardware revision, firmware version, date, ISP and service 
 
 The *surprises* are worth more than the successes. If something did not work the way the manual said, that is the finding.
 
+**Incomplete reports are explicitly wanted.** If you do not have the hardware revision, the
+firmware version, or every step written down, submit the report anyway. A report missing one or
+two fields is still primary evidence and is more useful than silence. It will be published at
+the `[Community-reported]` level with the gaps stated in the report — that is the normal, intended
+outcome, not a failure. Omission of a required field keeps a report below Field-verified; it does
+not disqualify it. See `VERIFICATION-STANDARDS.md` §4.
+
 ### Technical corrections
 
 If a guide is wrong, say so. Use the [Technical correction](.github/ISSUE_TEMPLATE/technical-correction.md) template. Corrections are treated as first-class contributions, not as complaints.

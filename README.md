@@ -173,7 +173,7 @@ Definitions, requirements, and how a label changes are in
 | **Community-reported** | A single credible report, not yet reproduced |
 | **Unresolved** | An open question. **Not a procedure** — do not attempt it |
 
-Current state: **zero** Field-verified claims anywhere, eleven guides with no
+Current state: **zero** Field-verified claims anywhere, twelve guides with no
 Manufacturer-confirmed claim at all (FG009, FG012–FG019, FG025, FG026 and FG027), and two retired-equipment guides with no bypass procedure
 whatsoever. Per-guide counts are in the [status summary](docs/UNRESOLVED-REGISTER.md#status-summary)
 of the register.
@@ -229,8 +229,11 @@ below happens in a browser on github.com. A free GitHub account is all it takes;
 takes about a minute if you do not already have one.
 
 There are five forms, one per kind of contribution. All five are GitHub *issues* — a form you
-fill in and submit. Nothing is edited in place and nothing you submit goes live without a
-maintainer reviewing it.
+fill in and submit. Be aware of what that means: **a GitHub issue is public the moment you submit
+it, before any maintainer sees it.** Your submission is visible to anyone immediately; a maintainer
+review happens afterwards, and it cannot un-publish text that was posted. This is exactly why the
+redaction rule below matters — anything you paste into the form is on the public internet at once.
+The guides in this repository change only after review; the issue you open does not.
 
 | What you have | Form | Direct link |
 |---|---|---|
@@ -293,6 +296,7 @@ names are used descriptively and remain the property of their respective owners.
 ## No warranty
 
 The guides describe documented findings on specific hardware at a specific time, and nothing more.
-Firmware changes. Configurations differ. **No procedure here has been tested on a live
-installation. Verify anything before relying on it, and keep a route back to the original
-configuration.** See [`LICENSE`](LICENSE) for the full disclaimer.
+Firmware changes. Configurations differ. **Two procedures have been performed on real
+installations** (FR-001, FR-002), but neither meets the Field-verified bar, and **most guides remain
+untested.** Verify anything before relying on it, and keep a route back to the original
+configuration. See [`LICENSE`](LICENSE) for the full disclaimer.

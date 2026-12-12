@@ -424,9 +424,10 @@ that shapes the deployment decision — a direct coax feed to the set-top — is
 description of a document that was not read, and is recorded as
 [Community-reported] with that limitation stated where it appears.
 
-**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
-study. No installation described in this guide was performed under the
-field-verification standard.
+**Derivation statement.** This guide is a technical reference compiled from the sources
+listed in section 14; no installation described here was performed under the
+field-verification standard. Source count and retrieval state per section 14: none of them was opened, so this guide carries no Manufacturer-confirmed claim. None of the documents named above was inspected for the purpose of this 0.2.2 revision;
+the states recorded are those of the 0.1 conversion and section 14 is unchanged.
 
 ---
 
