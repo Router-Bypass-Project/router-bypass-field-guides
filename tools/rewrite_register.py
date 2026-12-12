@@ -1,195 +1,118 @@
 #!/usr/bin/env python3
 """rewrite_register.py -- regenerate the table in docs/UNRESOLVED-REGISTER.md.
 
-Every guide under docs/*/ (not README, not _TEMPLATE, not the two top-level
-index files) gets a row, in FG order taken from docs/EQUIPMENT-INDEX.md. No
-hand-maintained list: a guide that exists on disk appears; a guide removed
-from disk disappears only if its row is also removed from the index.
+Every numbered guide under docs/*/ (not README, not _TEMPLATE, not the two
+top-level index files) gets exactly one row, in FG order taken from
+docs/EQUIPMENT-INDEX.md. No hand-maintained list: a guide that exists on disk
+appears; every index FG must have exactly one row.
 
-The Field reports column is preserved from the existing register where the
-guide already has a row, and falls back to the number of field reports that
-name the guide's FG number (field-reports/*.md, "FGnnn" in the body).
+COUNTING RULES (see tools/repo_model.py, the single implementation shared with
+tools/check_consistency.py):
 
-Counts come from the same measurement the section 13 tables use, so the
-register cannot drift from the guides.
+  * The five classification columns are RECOMPUTED from each guide body on
+    every run. A value already in the register is never preserved: a stale
+    or wrong count must not survive regeneration.
+  * The Field reports column is RECOMPUTED from field-reports/*.md: the
+    number of published reports whose `Related guide` link resolves to that
+    guide. Repeated links inside one report count once.
+  * The generator writes exactly one row per FG. Rows are matched to guides by
+    their FG tag in the existing label where one is present (labels are not
+    renamed for churn), otherwise by the index label.
 
-WARNING - THIS SCRIPT REWRITES docs/UNRESOLVED-REGISTER.md IN PLACE. It is a
-build/generation step, not a validator. Review `git diff` before committing.
-The read-only checks are validate_guides.py, check_sections.py,
-check_structure.py and check_consistency.py.
+WARNING - THE ROW LABELS of existing rows are preserved where they carry an FG
+tag; only the counts are rewritten. THE SCRIPT REWRITES docs/UNRESOLVED-REGISTER.md
+IN PLACE. It is a build/generation step, not a validator. Review `git diff`
+before committing. The read-only checks are validate_guides.py,
+check_sections.py, check_structure.py and check_consistency.py.
 """
 import os
 import re
 import sys
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS = os.path.join(REPO, "docs")
-REGISTER = os.path.join(DOCS, "UNRESOLVED-REGISTER.md")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import repo_model
 
-MARKERS = ["Manufacturer-confirmed", "Field-verified", "Independently corroborated",
-           "Community-reported", "Unresolved"]
-MARKER_RE = re.compile(r"\[(?:" + "|".join(re.escape(m) for m in MARKERS) + r")\]")
-LEGEND_RE = re.compile(r"^\| *`?\[[A-Za-z ().-]+\]\`? *\|.*$", re.M)
-
-INDEX_ROW = re.compile(r"^\|\s*FG(\d{3})\s*\|\s*([^|]+?)\s*\|\s*\[([^\]]+)\]\(([^)]+)\.md\)",
-                       re.M)
+REGISTER = repo_model.REGISTER
 
 
-def guide_rows():
-    """[(fg, label, abspath)] from EQUIPMENT-INDEX.md, in index order."""
-    text = open(os.path.join(DOCS, "EQUIPMENT-INDEX.md"), encoding="utf-8").read()
-    rows = []
-    for m in INDEX_ROW.finditer(text):
-        fg = int(m.group(1))
-        link = m.group(4)
-        label = m.group(3).strip()
-        path = os.path.normpath(os.path.join(DOCS, link + ".md"))
-        rows.append((fg, label, path))
-    return rows
+def existing_labels():
+    """Existing register rows -> ordered {label: None}, first occurrence only.
 
-
-def discover_guides():
-    """Every guide file under docs/<dir>/ with an FG row; warns on orphans."""
-    on_disk = set()
-    for root, _dirs, files in os.walk(DOCS):
-        if root == DOCS:
-            continue
-        for fn in files:
-            if fn.endswith(".md") and fn != "README.md" and not fn.startswith("_"):
-                on_disk.add(os.path.normpath(os.path.join(root, fn)))
-    indexed = {p: (fg, label) for fg, label, p in guide_rows()}
-    orphans = sorted(on_disk - set(indexed))
-    missing = sorted(set(indexed) - on_disk)
-    for p in orphans:
-        sys.stderr.write("WARNING %s: guide file has no row in EQUIPMENT-INDEX.md\n"
-                         % os.path.relpath(p, REPO))
-    for p in missing:
-        sys.stderr.write("WARNING %s: index row points at a missing file\n"
-                         % os.path.relpath(p, REPO))
-    return [(fg, label, p) for p, (fg, label) in indexed.items() if os.path.exists(p)]
-
-
-def counts(path):
-    text = open(path, encoding="utf-8").read()
-    m13 = re.search(r"^## 13\. ", text, re.M)
-    body = text[:m13.start()] if m13 else text
-    body = LEGEND_RE.sub("", body)
-    res = {m: 0 for m in MARKERS}
-    for m in MARKER_RE.finditer(body):
-        res[m.group(0)[1:-1]] += 1
-    # Section 0 is part of the body total, but it is reported separately: a marker
-    # in the preamble has no numbered section and must never be folded into #1.
-    m1 = re.search(r"^## 1\. ", body, re.M)
-    pre = body[:m1.start()] if m1 else body
-    pre_hits = sum(1 for _ in MARKER_RE.finditer(pre))
-    if pre_hits:
-        sys.stderr.write("WARNING %s: %d marker(s) in the preamble (section 0)\n"
-                         % (os.path.basename(path), pre_hits))
-    return res
-
-
-def existing_rows():
-    """Existing register rows -> {lower label: (label, field-reports cell)}.
-
-    The existing label wins: rows written before the numbering omit the FG tag
-    and a rewrite must not rename them (a rename is churn, not a fix).
+    Labels are kept so a rewrite does not rename rows written before the
+    numbering. Duplicate labels are collapsed here; check_consistency.py is
+    what makes a duplicate FAIL.
     """
-    text = open(REGISTER, encoding="utf-8").read()
+    text = repo_model.read(REGISTER)
     start = text.index("| Guide |")
     end = text.index("\n\n", start)
-    out = {}
+    out = []
     for line in text[start:end].splitlines()[2:]:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        # The field-reports value is the LAST cell. Indexing a fixed position
-        # broke when the corroborated column shifted the table from 6 to 7
-        # cells: the "preserved" value was then a count, and every guide's
-        # field-report figure ballooned. Read the tail cell instead.
-        if len(cells) >= 6:
-            out[cells[0].lower()] = (cells[0], cells[-1])
+        if len(cells) >= 6 and cells[0] and cells[0] not in out:
+            out.append(cells[0])
     return out
 
 
-def published_reports():
-    """{FG number: count of field reports naming that FG}."""
-    out = {}
-    frdir = os.path.join(REPO, "field-reports")
-    if not os.path.isdir(frdir):
-        return out
-    for fn in sorted(os.listdir(frdir)):
-        if not fn.endswith(".md"):
-            continue
-        text = open(os.path.join(frdir, fn), encoding="utf-8").read()
-        for row in reversed(text.splitlines()):
-            # Field reports declare their subject in front matter or a header:
-            # "fg: 26" or "**Guide:** FG026". Read only the first declaration.
-            m = re.search(r"^\s*(?:fg|guide_fg)\s*:\s*(\d{1,3})\b", row, re.I) \
-                or re.search(r"\*\*Guide:?\*\*\s*FG(\d{3})\b", row)
-            if m:
-                fg = int(m.group(1))
-                out[fg] = out.get(fg, 0) + 1
-                break
-    return out
+def label_for(fg, index_label, prior_labels, path):
+    """The label a row should carry.
 
+    An existing label is reused in exactly two cases:
+      * it carries this FG's tag ("Name (FG012)"), or
+      * it is the only existing row that identifies this guide by the guide's
+        own H1 heading ("Altice One" for "# Altice One / Altice One Mini").
+    Otherwise the index label is used.
 
-def label_for(fg, index_label, prior, path):
-    """Keep a label that already exists; pick the one that names this FG.
-
-    Several labels can share one guide's wording, so a plain lower-case match is
-    not enough: prefer a prior label carrying this FG's tag, then an exact
-    index-label match, then the index label.
+    Matching NEVER looks for a label that merely "resembles" the guide. That
+    fuzzy matching (filename stem, word overlap over the whole table) is how a
+    duplicate row under a different label used to survive. Rows are tied to
+    guides by FG tag or by the guide's own H1 - nothing else.
     """
-    tag = "(fg%03d)" % fg
-    for _key, (label, _fr) in prior.items():
-        if tag in label.lower():
-            return label
-    # Same word, different punctuation: "F@st 5260CV" vs "F@st 5260CV (FG013)".
-    squash = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
-    target = squash(index_label)
-    for _key, (label, _fr) in prior.items():
-        if squash(re.sub(r"\(fg\d{3}\)", "", label)) == target:
-            return label
-    # Last resort: every word of the existing label appears in the index label
-    # ("Quantum Gateway G1100" vs "Quantum Gateway G1100" wrapped as above).
-    # "Westell 9100EM" vs index "9100EM": manufacturer words only. Accept a
-    # prior label whose tokens are all present in the file name as well.
-    haystack = index_label.lower() + " " + os.path.basename(os.path.dirname(path))
-    haystack += " " + re.sub(r"\.md$", "", os.path.basename(path))
-    tokens = set(re.findall(r"[a-z0-9]+", haystack))
-    for _k, (lbl, _f) in prior.items():
-        cand = re.findall(r"[a-z0-9]+", lbl.lower())
-        if cand and all(w in tokens for w in cand):
-            return lbl
+    h1 = repo_model.guide_h1(path)
+    stem = os.path.splitext(os.path.basename(path))[0]
+    tagged = [lbl for lbl in prior_labels
+              if re.search(r"\(fg%03d\)" % fg, lbl.lower())]
+    if tagged:
+        return tagged[0]
+    same = [lbl for lbl in prior_labels
+            if repo_model.row_identifies(lbl, stem, h1, fg)]
+    if len(same) == 1:
+        return same[0]
     return index_label
 
 
-def field_reports_for(fg, label, prior, published):
-    old = prior.get(label.lower())
-    if old is not None:
-        return old[1]
-    n = published.get(fg)
-    return str(n) if n is not None else "0"
-
-
 def main():
-    guides = discover_guides()
-    prior = existing_rows()
-    published = published_reports()
+    mapping = repo_model.index_map()
+    labels = repo_model.index_labels()
+    prior = existing_labels()
+    reports = repo_model.field_reports(mapping)
+    by_fg = reports["by_fg"]
+
     rows = []
-    for fg, index_label, path in guides:
-        label = label_for(fg, index_label, prior, path)
-        c = counts(path)
+    for fg in sorted(mapping.values()):
+        # The index maps one path per FG; a duplicate index row for the same
+        # FG is an enumeration defect the validator reports, not something
+        # the generator silently picks a winner for.
+        paths = [p for p, n in mapping.items() if n == fg]
+        if len(paths) != 1:
+            sys.stderr.write("REFUSING: FG%03d maps to %d guide files (%s)\n"
+                             % (fg, len(paths), ", ".join(sorted(paths))))
+            return 2
+        path = os.path.join(repo_model.DOCS, paths[0])
+        label = label_for(fg, labels.get(fg, "FG%03d" % fg), prior, path)
+        c = repo_model.counts(path)
+        pre = repo_model.preamble_marker_count(path)
+        if pre:
+            sys.stderr.write("WARNING %s: %d marker(s) in the preamble (section 0)\n"
+                             % (os.path.basename(path), pre))
         rows.append((label, "%d | %d | %d | %d | %d" % (
             c["Manufacturer-confirmed"], c["Field-verified"],
             c["Independently corroborated"], c["Community-reported"],
-            c["Unresolved"]),
-            field_reports_for(fg, label, prior, published)))
-    text = open(REGISTER, encoding="utf-8").read()
+            c["Unresolved"]), str(by_fg.get(fg, 0))))
+
+    text = repo_model.read(REGISTER)
     start = text.index("| Guide |")
     end = text.index("\n\n", start)
     old_table = text[start:end]
-    # The row count is read from the existing table's first cell column only, so
-    # a column added by this same rewrite (the corroborated column) does not make
-    # every row look malformed and abort the shrink check.
     old_rows = 0
     for idx, line in enumerate(old_table.splitlines()):
         if idx < 2:
@@ -207,17 +130,21 @@ def main():
         sys.stderr.write("REFUSING: %d rows would replace %d; coverage must not shrink.\n"
                          % (len(rows), old_rows))
         return 2
-    old_labels = {line.strip().strip("|").split("|")[0].strip().lower()
-                  for line in old_table.splitlines()[2:]}
-    new_labels = {label.lower() for label, _rest, _fr in rows}
-    lost = sorted(old_labels - new_labels)
-    gained = sorted(new_labels - old_labels)
+    # Every guide keeps a row: a label that used to exist must still be
+    # produced for the same FG. Labels are compared by FG tag, so a label the
+    # generator chose not to reuse is only a rename, not lost coverage.
+    old_tags = set()
+    for line in old_table.splitlines()[2:]:
+        m = re.search(r"\(fg(\d{3})\)", line.lower())
+        if m:
+            old_tags.add(int(m.group(1)))
+    new_tags = set(mapping.values())
+    lost = sorted(t for t in old_tags if t not in new_tags)
     if lost:
         sys.stderr.write("REFUSING: guides would lose their register row: %s\n"
-                         % ", ".join(lost))
+                         % ", ".join("FG%03d" % t for t in lost))
         return 2
 
-    # Safe write: write a sibling temp file, assert the size, then os.replace.
     tmp = REGISTER + ".tmp"
     new_text = text[:start] + table + text[end:]
     with open(tmp, "w", encoding="utf-8") as fh:
@@ -228,7 +155,9 @@ def main():
         sys.stderr.write("REFUSING: output is implausibly small (%d bytes).\n" % written)
         return 2
     os.replace(tmp, REGISTER)
-    print("%d rows -> %d rows" % (old_rows, len(rows)))
+    print("%d rows -> %d rows; %d report(s), %d distinct guide(s) covered"
+          % (old_rows, len(rows), reports["total_reports"],
+             reports["covered_guides"]))
     print(table)
     return 0
 

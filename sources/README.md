@@ -6,11 +6,16 @@ themselves are not committed.** A hash plus the citation is the provenance: it l
 reviewer obtain the same document and confirm it is the same file, without putting
 third-party binaries in the repository.
 
-There are **fifteen** documents in the table below. That is the full count of official files
-inspected for v0.1, and **the hashes are partial.** Of the fifteen, **thirteen carry a full
-SHA-256, GR140DG carries a 16-character prefix only, and one — the Altice Labs GR240BG
-manual — was read as text only and is held without any hash.** A prefix is not a full value and
-cannot be reconstructed; a document with no hash cannot be re-verified against a binary at all.
+There are **fifteen** documents in the table below. **This table is the CURRENT state, not the
+v0.1 snapshot, and the two differ.** The v0.1 release's own copy of this file has 16 rows and
+**no full 64-character SHA-256 at all** — 13 rows hold a 16-character prefix and 3 hold no hash
+— so its claim that documents were hashed with full values was wrong when it was published
+(see the correction note under `[0.2.2]` in `CHANGELOG.md`). Today's table, re-checked for the
+current revision, is 15 rows: **thirteen carry a full SHA-256, GR140DG carries a 16-character
+prefix only, and one — the Altice Labs GR240BG manual — was read as text only and is held without
+any hash.** The row count and the hash coverage differ between the two, and neither figure should
+be read back onto the other. A prefix is not a full value and cannot be reconstructed; a document
+with no hash cannot be re-verified against a binary at all.
 Some of these documents cover
 more than one piece of equipment; the Verizon *ADD/REPAIR VMS 1100 & Media Client* sheet, for
 example, is the source for both the VMS1100 and the IPC1100. Count documents, not devices.

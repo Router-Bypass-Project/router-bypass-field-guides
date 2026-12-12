@@ -195,10 +195,11 @@ not a check that passed.
 
 No ISP-side configuration change was needed to enable this deployment, but the customer-side
 change is the router itself: a customer-owned router replaced the Verizon-supplied arrangement at
-the ONT handoff. Rollback may therefore involve **both** a customer-side router swap **and**
-possible ISP re-provisioning: reinstating a Verizon router may require Verizon to re-provision the
-ONT / serial binding, and whether that step is needed is `[Unresolved]`. Do not assume rollback is
-a single customer-side action.
+the ONT handoff. **Rollback was not tested.** The customer-side swap back is the only part of it
+that follows from what this report observed; **whether ISP involvement is required is UNKNOWN**,
+and no mechanism is asserted here. Do not assume rollback is a single customer-side action, and
+do not assume it is anything more than that either: confirm it with Verizon before relying on it.
+`[Unresolved]`
 
 ---
 

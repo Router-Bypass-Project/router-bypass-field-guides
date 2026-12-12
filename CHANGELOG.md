@@ -20,13 +20,28 @@ documented working installation's facts are altered.
 
 #### Correction to a historical entry
 
-- **`[0.1]` understated the hash split.** The 0.1 *Evidence state at release* entry
-  described 15 documents as 13 hashed plus one text-only (GR240BG) with no hash, which
-  leaves one document unaccounted for. The reason is that **GR140DG was recorded with a
-  16-character SHA-256 prefix only**, not a full value — that state was omitted from the
-  0.1 wording. The accurate split of the same 15 documents is **13 full SHA-256 / 1 prefix
-  only (GR140DG) / 1 none (GR240BG)**. The 0.1 section is a historical release record and
-  is left as published; this note supplies the missing detail.
+- **`[0.1]` did not hold 13 full hashes, and its hash split was misstated.** The 0.1
+  *Evidence state at release* entry described 15 documents as 13 hashed plus one text-only
+  (GR240BG) with no hash, leaving one document unaccounted for. Checked against the tagged
+  v0.1 snapshot, the record is worse than that: v0.1's `sources/README.md` has **16 document
+  rows and ZERO full 64-character SHA-256 values** — 13 rows hold a 16-character prefix only
+  and 3 hold no hash at all. No full hash existed in v0.1. Its own wording that documents were
+  "held and hashed with their full 64-character SHA-256" was therefore **false when published**.
+- **Historical counts and current counts are different things.** A "historical" count is what a
+  given tagged snapshot actually contained (v0.1: 16 rows, 0 full / 13 prefix / 3 none; v0.2: 18
+  rows, 13 full / 1 prefix / 4 none). A "current" count is what the un-tagged `sources/README.md`
+  says today, and it changes when a document is re-checked. Neither is a correction of the
+  other; do not read a current count back into a release note, and do not read a release note
+  forward onto today's table. The 0.1 section is a historical release record and is left as
+  published; this note supplies the verified state and the distinction.
+-
+-  ⚠ **One consequence for release notes.** The `[0.1]` *Evidence state at release*
+  entry is a prose release record, not a count claim, so the prose-count checks do not
+  read it; only a human can confirm it. This note and the corrected `sources/README.md`
+  are the current statement of the v0.1 record.
+- **`sources/README.md` now says which of the two it is.** Its introduction states that the
+  table below is the CURRENT state and differs from the v0.1 snapshot. Nothing in the v0.1
+  wording is retroactively corrected.
 
 #### Fixed (accuracy)
 
@@ -38,8 +53,11 @@ documented working installation's facts are altered.
 - `ubc1338.md` — removed the guarantee that removing the data gateway cannot affect voice;
   survival of a full removal is now Unresolved and must be confirmed with the ISP.
 - `tw-210x-a.md` — firmware independence removed; firmware dependence is Unknown.
-  Acceptance item 4 corrected to link speed (throughput was inconsistent with the tier and
-  is not an acceptance criterion). Rollback now states both a customer-side router swap and
+  Section 9 reworked: the throughput check was removed because the logged figures were
+  inconsistent with the tier, so section 9 now carries the three acceptance items actually
+  supported (public IPv4, internet reachability, WAN link speed), with link speed explicitly
+  distinguished from throughput. (This entry previously described that edit as "item 4" of
+  the acceptance list, which does not exist.) Rollback now states both a customer-side router swap and
   possible ISP re-provisioning may be involved. A non-10 GbE WAN port is recorded as
   untested, not "will negotiate lower". Manufacturer split from Supplier (manufacturer not
   established).
@@ -53,7 +71,21 @@ documented working installation's facts are altered.
   "eleven" no-Manufacturer-confirmed count to twelve.
 - `CONTRIBUTING.md` — explicit welcome for incomplete firsthand reports.
 - `LICENSING.md` — CC BY 4.0 clarified as attribution, **not** share-alike.
-- `sources/README.md` — introduction now states the 13 / 1-prefix / 1-none hash split.
+- `sources/README.md` — introduction now states the 13 / 1-prefix / 1-none hash split and says
+  explicitly that this is the CURRENT table, which differs from the v0.1 snapshot.
+- `FR-001` — a public IPv4 on the router WAN is stated as consistent with bridge mode but not a
+  measurement of it. Corrected: it is *not* equally consistent with a conventional DMZ host, which
+  forwards to a LAN address while the gateway keeps the public address and NATs, so the router
+  would not hold the public address on its own WAN. The observation remains consistent with more
+  than one arrangement and does not single one out.
+- `LICENSING.md` — share-alike now attaches to adaptations, not to a collection: an unmodified
+  CC BY-SA work in a collection does not relicense the collection or the other works in it. The
+  policy (no third-party photographs in this release) is unchanged.
+- `CONTRIBUTING.md` — an incomplete firsthand report is now described as *eligible* for
+  `[Community-reported]` publication after maintainer review, not guaranteed publication.
+- `CHANGELOG.md` — two `[0.2]` entries described guides as coming from the internal
+  compilation; reworded to "from published documentation" without altering the historical
+  claim being made.
 
 #### Fixed (tooling)
 
@@ -72,7 +104,35 @@ documented working installation's facts are altered.
     unchecked. Scope corrected.
 - `tools/rewrite_register.py` — emits an `Independently corroborated` column and is backed by
   the new validator check.
-- `tools/test_validators.py` — regression tests added for each of the above.
+- **`tools/repo_model.py` — one measurement, shared.** The generator and the validator used two
+  different field-report parsers: the generator looked for `**Guide:** FGnnn` markers that do not
+  exist in any published report, so it measured **zero** reports while the validator measured two.
+  The generator also preserved the field-report value already in the register, so a stale or wrong
+  number survived regeneration. Both tools now import `tools/repo_model.py`, which resolves each
+  report's `Related guide` link through the equipment index to an FG number, de-duplicates
+  repeated links inside one report, and returns the two counts separately: `total_reports` (report
+  files) and `covered_guides` (distinct guides with at least one report). The generator
+  recomputes every column on every run; nothing is preserved.
+- **Distinct-cover semantics.** Every count that means "guides with a documented installation" now
+  uses `covered_guides`. A second report for a guide already covered raises `total_reports` and
+  covers no new guide, so it no longer changes the expected uncovered-guide count. The check that
+  previously accepted *any* bare "N guides" figure that equalled the total now compares an
+  uncovered claim only with `total - covered_guides`, while an "All N guides" total claim is still
+  compared with the total — the two claims are checked as two different claims.
+- **One register row per FG.** The register is now required to be a 1:1 bijection with the numbered
+  guides: a missing row, an orphaned row naming an FG with no guide (e.g. FG999), a row whose label
+  cannot be resolved to exactly one guide, and two rows for the same guide under *different* labels
+  all fail. Rows are matched by FG tag, or by a label equal to the guide's filename stem or its H1
+  heading — never by resemblance.
+- **Complete register schema.** The five evidence-classification columns and the field-report
+  column are required, in order. Deleting an entire column used to pass; it now fails naming the
+  missing column.
+- `tools/test_validators.py` — regression tests added for each of the above, including a test that
+  the generator and the validator agree on the same numbers, and that regeneration is
+  byte-identical on a correct tree. The uncovered-count test now inserts the *correct* uncovered
+  figure (25) and asserts it passes, with 26 and 27 both failing; the release-version test takes
+  its expected version from a constant in the test module instead of reading it back out of the
+  README it mutates.
 
 ---
 
@@ -132,7 +192,7 @@ technical claim, classification marker and evidence caveat is as published in
 ## [0.2] - 2026-12-11
 
 **Second release: the first firsthand procedures, and the first guides published from field
-reports rather than from the research library.** 27 field guides. Two procedures have been
+reports rather than from published documentation.** 27 field guides. Two procedures have been
 performed on real installations; none yet meets the Field-verified bar, because hardware
 revision and firmware were not recorded in either case.
 
@@ -147,7 +207,7 @@ revision and firmware were not recorded in either case.
 - `README.md` and `docs/verizon-fios/README.md` - guide counts, Fios table row.
 - `field-reports/README.md` - FR-002 listed.
 - **FG026 - Ubee UBC1338 cable gateway.** First equipment guide in this repository built from
-  a firsthand field installation rather than the research library. Records Optimum enabling
+  a firsthand field installation rather than from published documentation. Records Optimum enabling
   bridge mode remotely by telephone support, with no manual gateway reboot required. Published
   as `[Community-reported]`: a single installation, and the gateway hardware revision and
   firmware were not recorded, so the field-verified bar in `VERIFICATION-STANDARDS.md` section 2 is

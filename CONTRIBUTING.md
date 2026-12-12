@@ -38,10 +38,13 @@ The *surprises* are worth more than the successes. If something did not work the
 
 **Incomplete reports are explicitly wanted.** If you do not have the hardware revision, the
 firmware version, or every step written down, submit the report anyway. A report missing one or
-two fields is still primary evidence and is more useful than silence. It will be published at
-the `[Community-reported]` level with the gaps stated in the report — that is the normal, intended
-outcome, not a failure. Omission of a required field keeps a report below Field-verified; it does
-not disqualify it. See `VERIFICATION-STANDARDS.md` §4.
+two fields is still primary evidence and is more useful than silence. An incomplete report is
+**eligible** for publication at the `[Community-reported]` level, with the gaps stated in the
+report, following maintainer review — it is not guaranteed publication, since a report can still
+be declined for reasons unrelated to completeness (identifying detail that cannot be sanitized,
+no usable observation, or a duplicate of an existing report). Omission of a required field keeps
+a report below Field-verified; it does not by itself disqualify it. See
+`VERIFICATION-STANDARDS.md` §4.
 
 ### Technical corrections
 

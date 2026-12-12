@@ -31,15 +31,26 @@ terms below by submitting them. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 **No third-party photographs are included in this repository at present.** This is a deliberate decision, not an oversight.
 
-The reason is licensing, not quality. Many useful equipment photographs are licensed **CC BY-SA**, which is a share-alike license. Share-alike is viral: incorporating CC BY-SA material into a work and distributing that work may require the *combined* work to be licensed under compatible share-alike terms.
+The reason is licensing, not quality. Many useful equipment photographs are licensed **CC BY-SA**,
+which is a share-alike license. Share-alike attaches to **adaptations**, not to everything an image
+is stored beside: CC BY-SA requires a *derivative work* (a modified version, a crop, an overlay,
+a composition built from the photo) to be shared under compatible share-alike terms. An
+**unmodified** CC BY-SA work included in a **collection** alongside other works does not force the
+collection, or the other works in it, to change license: the included work simply stays under its
+own CC BY-SA terms while the rest of the collection keeps its own licenses. The ambiguity is
+usually treated conservatively here — an image embedded in a page where its context is itself
+edited can be argued to make the surrounding page part of an adaptation — which is why the
+decision below is to keep the two apart rather than to test that line.
 
 That would conflict with this project's CC BY 4.0 license. **CC BY 4.0 is an attribution license,
 not a share-alike license.** It requires that credit be given, but it places **no** obligation on
 derivative works: someone who adapts this material may license their adaptation however they wish
 (including under a share-alike or proprietary license) as long as attribution is given to this
-project. A CC BY-SA work, by contrast, would force a combined work under compatible share-alike
-terms. Mixing a virally-licensed image into this corpus could therefore impose an obligation the
-project's own license does not, which is why the decision is to keep the two separate.
+project. A CC BY-SA work, by contrast, would place a share-alike obligation on any **adaptation** of it.
+Including a separately licensed image in this corpus could therefore create an obligation — either
+on a later adaptation of the image, or on an edited page that is arguably an adaptation of it —
+which the project's own license does not. The decision is to keep the two separate rather than
+argue about where that line falls.
 
 **Resolution of the conflict is deferred, not avoided.** Before any third-party photography is added:
 

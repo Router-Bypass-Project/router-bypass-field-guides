@@ -17,11 +17,25 @@ CHECKS
   C4  prose guide-count claims ("N of M guides", "All N guides",
       "Twenty-five ... guides", "Converted (N of M)") agree with the number of
       numbered rows in docs/EQUIPMENT-INDEX.md
-  C5  every guide file under docs/*/ has a row in docs/UNRESOLVED-REGISTER.md
+  C5  exactly ONE register row per numbered FG: every guide file has a row,
+      a row naming an FG the index does not define is an orphan, a row whose
+      label cannot be resolved to exactly one guide is ambiguous, and two rows
+      for the same guide under DIFFERENT labels are rejected (a 1:1 bijection
+      between guide files and register rows)
   C6  guide enumeration: index rows are FG001..FGnnn with no gaps, the number
       of guide files equals the number of rows, and every guide file is listed
   C7  no "project research / research compilation / research archive" strings
       in public files
+  C8  the register has the COMPLETE schema: the five evidence-classification
+      columns AND the field-report count column, in order. A missing column
+      fails with a message naming it.
+  C9  field-report counts are DISTINCT-GUIDE counts, not report counts: the
+      register's Field reports column is the number of reports naming that
+      guide, and prose counts of guides with a documented installation use
+      covered_guides (distinct FGs), never total_reports
+
+All measurements shared with tools/rewrite_register.py come from
+tools/repo_model.py, so the generator and the validator cannot disagree.
 
 USAGE: python3 tools/check_consistency.py [--json]
 EXIT:  0 clean, 1 problems
@@ -33,6 +47,8 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import repo_model
 
 BANNER_RE = re.compile(r"^\*\*v?(\d+\.\d+(?:\.\d+)?)\s*[-\u2014]", re.M)
 CHANGELOG_HDR = re.compile(r"^## \[(\d+\.\d+(?:\.\d+)?)\] - (\d{4}-\d{2}-\d{2})$", re.M)
@@ -344,9 +360,24 @@ def _num(m):
     return int(m.group("n"))
 
 
-def check_prose_counts(total, reported, problems):
+def check_prose_counts(total, covered_guides, problems):
+    """C4/C9: prose counts, with DISTINCT-GUIDE semantics.
+
+    `covered_guides` is the number of DISTINCT guides that have at least one
+    field report (tools/repo_model.field_reports()['covered_guides']), NOT the
+    number of report files. A second report for a guide already covered adds a
+    report but covers no new guide, so it must not move any expected count on
+    this page. The wording below says "covered", not "reported", for exactly
+    that reason.
+
+    Two DIFFERENT claims are checked here and must not be conflated:
+      * a TOTAL claim ("27 guides", "All 27 guides") - expected = total
+      * an UNCOVERED claim ("25 guides have no documented installation") -
+        expected = total - covered_guides
+    """
     if not total:
         return
+    reported = covered_guides  # distinct guides, kept for the messages below
     for p in tracked_md():
         name = rel(p).replace(os.sep, "/")
         # A sandbox copy may sit outside this repo, so compare without a prefix.
@@ -377,10 +408,11 @@ def check_prose_counts(total, reported, problems):
                 if m.group("a") is None and m.group("label") == "Published":
                     # "Published (N)." form: a bare count, no "of total".
                     only = int(m.group("a2"))
-                    if only != reported:
+                    if only != covered_guides:
                         problems.append(
-                            "%s:%d: '%s (%d)' but %d guides have a published installation"
-                            % (name, lineno, m.group("label"), only, reported))
+                            "%s:%d: '%s (%d)' but %d distinct guides are covered by a "
+                            "field report"
+                            % (name, lineno, m.group("label"), only, covered_guides))
                     continue
                 if m.group("a") is None:
                     continue
@@ -402,26 +434,37 @@ def check_prose_counts(total, reported, problems):
             for m in UNCOVERED_RE.finditer(line):
                 n = NUMBER_WORDS.get(m.group("w").lower().replace(" ", "-"))
                 # "N guides remain untested" is the uncovered count, i.e.
-                # total minus the guides with a documented installation.
-                want = total - reported
+                # total minus the guides a field report COVERS.
+                want = total - covered_guides
                 if n is not None and n != want:
                     problems.append("%s:%d: '%s' but %d guides have no documented "
-                                    "installation (of %d; %d published from field "
-                                    "reports)"
-                                    % (name, lineno, m.group(0), want, total, reported))
+                                    "installation (of %d; %d distinct guide(s) "
+                                    "covered by a field report)"
+                                    % (name, lineno, m.group(0), want, total,
+                                       covered_guides))
                 # Claimed at the uncovered expected value: keep the generic
                 # PROSE_GUIDES pass from re-checking it against total. The span
                 # runs to the end of the line (not a fixed window) so the later
                 # "have no firsthand evidence" words are covered too.
                 skip_spans.append((m.start(), len(line)))
             for m in DOC_ABSENT_RE.finditer(line):
-                # "... guides have no documented installation": remainder claim.
-                # Left for the generic "N guides" pass, which now compares it
-                # against total - reported; only the "of the N" form is checked
-                # here (the generic pass cannot see it as a bare remainder).
+                # "... guides have no documented installation": an UNCOVERED
+                # claim, compared only against total - covered_guides. It is
+                # never checked against the total: a total-equal figure here
+                # ("27 guides have no documented installation") is exactly the
+                # confusion this check exists to prevent, so it must FAIL.
+                n = _num(m)
                 if m.group("m") is not None and int(m.group("m")) != total:
                     problems.append("%s:%d: '%s' but the index lists %d guides"
                                     % (name, lineno, m.group(0), total))
+                elif n is not None and n != total - covered_guides:
+                    problems.append(
+                        "%s:%d: '%s' but %d guides have no documented installation "
+                        "(of %d; %d distinct guide(s) covered by a field report)"
+                        % (name, lineno, m.group(0), total - covered_guides,
+                           total, covered_guides))
+                # The pass below must not re-check this span against the total.
+                skip_spans.append(m.span())
             for m in ALL_COUNT_RE.finditer(line):
                 n = int(m.group("n"))
                 if n != total:
@@ -437,12 +480,12 @@ def check_prose_counts(total, reported, problems):
                 if m.group("m") is not None and int(m.group("m")) != total:
                     problems.append("%s:%d: '%s' but the index lists %d guides"
                                     % (name, lineno, m.group(0), total))
-                elif n is not None and n != total - reported:
+                elif n is not None and n != total - covered_guides:
                     problems.append("%s:%d: '%s' but %d guides have no documented "
-                                    "installation (of %d; %d published from field "
-                                    "reports)"
-                                    % (name, lineno, m.group(0), total - reported,
-                                       total, reported))
+                                    "installation (of %d; %d distinct guide(s) "
+                                    "covered by a field report)"
+                                    % (name, lineno, m.group(0), total - covered_guides,
+                                       total, covered_guides))
             for m in COUNT_SENTENCE_RE.finditer(line):
                 n = _num(m)
                 want = total - reported if m.group("verb").lower() == "converted" else reported
@@ -465,224 +508,236 @@ def check_prose_counts(total, reported, problems):
                 if any(s <= m.start() < e for s, e in skip_spans):
                     continue
                 n = _num(m)
-                if n is not None and n not in (total, total - reported):
+                if n is not None and n not in (total, total - covered_guides):
                     problems.append("%s:%d: '%s' but %d guides have no documented "
-                                    "installation (of %d; %d published from field "
-                                    "reports)"
-                                    % (name, lineno, m.group(0), total - reported,
-                                       total, reported))
+                                    "installation (of %d; %d distinct guide(s) "
+                                    "covered by a field report)"
+                                    % (name, lineno, m.group(0), total - covered_guides,
+                                       total, covered_guides))
 
 
 def guide_h1(path):
     """First H1 text of a guide, lower-cased and stripped, or '' if none."""
-    for line in read(path).splitlines():
-        if line.startswith("# "):
-            return line[2:].strip().lower()
-    return ""
+    return repo_model.guide_h1(path).lower()
+
+
+# The register schema, in the order it must appear. The five classifications
+# are the complete evidence model; the field-report count is derived from
+# field-reports/*.md. A register missing any of them cannot be validated, and
+# a check that silently accepted it is exactly the defect C8 exists to stop.
+REGISTER_COLUMNS = [
+    "Guide",
+    "Manufacturer-confirmed",
+    "Field-verified",
+    "Independently corroborated",
+    "Community-reported",
+    "Unresolved",
+    "Field reports",
+]
+
+
+def register_header(text):
+    """(line index, header cells) of the register table, or (None, None)."""
+    for i, ln in enumerate(text.splitlines()):
+        if re.match(r"^\|\s*Guide\s*\|", ln):
+            return i, [c.strip() for c in split_row(ln)]
+    return None, None
+
+
+def check_register_schema(text, problems):
+    """C8: every required register column present, in order."""
+    hdr_idx, header = register_header(text)
+    if hdr_idx is None:
+        problems.append("docs/UNRESOLVED-REGISTER.md: no '| Guide |' table header; "
+                        "the register schema cannot be evaluated")
+        return
+    norm = [re.sub(r"\s+", " ", c.strip().lower()) for c in header]
+    want = [c.lower() for c in REGISTER_COLUMNS]
+    missing = [c for c in REGISTER_COLUMNS if c.lower() not in norm]
+    if missing:
+        problems.append(
+            "docs/UNRESOLVED-REGISTER.md: register table is missing required "
+            "column(s) %s; the complete schema is %s"
+            % (missing, REGISTER_COLUMNS))
+    elif norm != want:
+        problems.append(
+            "docs/UNRESOLVED-REGISTER.md: register columns are %s but the "
+            "required order is %s; counts would be read against the wrong "
+            "columns" % (header, REGISTER_COLUMNS))
+
+
+def register_rows(text):
+    """[(label, cells)] for the register table body, separator row excluded."""
+    hdr_idx, _hdr = register_header(text)
+    if hdr_idx is None:
+        return []
+    out = []
+    for ln in text.splitlines()[hdr_idx + 1:]:
+        if not ln.strip().startswith("|"):
+            break
+        cells = [c.strip() for c in split_row(ln)]
+        if all(re.fullmatch(r":?-{3,}:?", c) for c in cells if c):
+            continue
+        if len(cells) < 2:
+            continue
+        out.append((cells[0], cells))
+    return out
+
+
+def resolve_guide(row_label, guides, mapping):
+    """The guides a register row LABEL identifies (one = unambiguous).
+
+    A row with an FG tag resolves through the index to that FG's guide. A row
+    without a tag resolves only if its normalised label equals exactly one
+    guide's filename stem or H1. Nothing fuzzy: a label that "contains" a
+    model name, or that merely resembles one, resolves to nothing and is
+    reported as ambiguous rather than guessed.
+    """
+    by_fg = {}
+    for g in guides:
+        fg = mapping.get(repo_model.guide_relpath(g))
+        if fg is not None:
+            by_fg.setdefault(fg, []).append(g)
+    tags = {int(t) for t in re.findall(r"\(fg(\d{3})\)", row_label.lower())}
+    if tags:
+        hits = []
+        for t in tags:
+            hits.extend(by_fg.get(t, []))
+        return hits
+    stem_hits = []
+    for g in guides:
+        stem = os.path.splitext(os.path.basename(g))[0]
+        h1 = repo_model.guide_h1(g)
+        if repo_model.row_identifies(row_label, stem, h1, -1):
+            stem_hits.append(g)
+    return stem_hits
 
 
 def check_register(guides, mapping, problems):
-    text = read(os.path.join(REPO, "docs", "UNRESOLVED-REGISTER.md"))
-    # Which FG each published field report points at, from its "Related guide"
-    # link. Used to validate the register's field-report column.
-    _reports_by_fg = {}
-    _frdir = os.path.join(REPO, "field-reports")
-    for _fn in sorted(os.listdir(_frdir)):
-        if not _fn.endswith(".md") or _fn == "README.md":
+    text = repo_model.read(os.path.join(REPO, "docs", "UNRESOLVED-REGISTER.md"))
+    check_register_schema(text, problems)
+    reports = repo_model.field_reports(mapping)
+
+    # --- C5: exactly one row per canonical FG ----------------------------
+    # Rows are compared by the GUIDE they resolve to, not by label text: two
+    # rows for one guide under different labels used to pass because only
+    # identical labels were treated as duplicates.
+    rows = register_rows(text)
+    row_of = []
+    seen_guides = {}
+    defined = repo_model.indexed_fg_tokens()
+    for label, _cells in rows:
+        tags = re.findall(r"\(fg(\d{3}a?)\)", label.lower())
+        orphan = [t for t in tags if t.isdigit() and t not in defined]
+        if orphan:
+            problems.append(
+                "docs/UNRESOLVED-REGISTER.md: row '%s' names FG%s, which has no "
+                "guide in docs/EQUIPMENT-INDEX.md; an orphaned row must be removed"
+                % (label, orphan[0].upper()))
+            row_of.append((label, None))
             continue
-        _body = read(os.path.join(_frdir, _fn))
-        for _link in re.findall(r"\]\(\.\./docs/([^)]+\.md)\)", _body):
-            _fg = mapping.get(_link.replace("\\", "/"))
-            if _fg is not None:
-                _reports_by_fg[_fg] = _reports_by_fg.get(_fg, 0) + 1
-    rowset = set()
-    for line in text.splitlines():
-        m = re.match(r"^\|\s*([^|]+?)\s*\|", line)
-        if m and m.group(1) != "Guide" and not m.group(1).startswith("---"):
-            rowset.add(m.group(1).lower())
-    # Matching rule: a guide file is covered when some register row names it,
-    # either by its "FGnnn" tag (rows written since the numbering), or by its
-    # filename stem (rows written before it), or by the guide's own H1 text.
-    # The order number is NOT used: it drifts, which is the defect being caught.
-    stems = {}
-    for row in rowset:
-        stems[re.sub(r"[^a-z0-9]", "", row)] = True
+        hits = resolve_guide(label, guides, mapping)
+        if not hits:
+            problems.append(
+                "docs/UNRESOLVED-REGISTER.md: row '%s' is ambiguous - its label "
+                "resolves to no numbered guide (no FG tag, and neither a guide "
+                "filename stem nor a guide H1)" % label)
+            row_of.append((label, None))
+            continue
+        if len(hits) > 1:
+            problems.append(
+                "docs/UNRESOLVED-REGISTER.md: row '%s' is ambiguous - its label "
+                "resolves to %d guides (%s)"
+                % (label, len(hits), ", ".join(rel(h) for h in hits)))
+            row_of.append((label, None))
+            continue
+        g = hits[0]
+        fg = mapping.get(repo_model.guide_relpath(g))
+        tagged = re.findall(r"\(fg(\d{3})\)", label.lower())
+        if tagged and fg is not None and int(tagged[0]) != fg:
+            problems.append(
+                "docs/UNRESOLVED-REGISTER.md: row '%s' resolves to %s (FG%03d) "
+                "but is labelled FG%s" % (label, rel(g), fg, tagged[0].upper()))
+            row_of.append((label, None))
+            continue
+        if g in seen_guides:
+            problems.append(
+                "docs/UNRESOLVED-REGISTER.md: duplicate register row for %s%s: "
+                "'%s' and '%s' both resolve to it; one FG must have exactly one row"
+                % (rel(g), " (FG%03d)" % fg if fg else "",
+                   seen_guides[g], label))
+            row_of.append((label, g))
+            continue
+        seen_guides[g] = label
+        row_of.append((label, g))
     for g in guides:
-        relpath = os.path.relpath(g, os.path.join(REPO, "docs")).replace("\\", "/")
-        fg = mapping.get(relpath)
-        stem = re.sub(r"[^a-z0-9]", "", os.path.splitext(os.path.basename(g))[0])
-        h1 = guide_h1(g)
-        by_fg = fg is not None and any("(fg%03d)" % fg in row for row in rowset)
-        by_key = stem in stems
-        by_h1 = bool(h1) and re.sub(r"[^a-z0-9]", "", h1) in stems
-        if not (by_fg or by_key or by_h1):
+        if g not in seen_guides:
+            fg = mapping.get(repo_model.guide_relpath(g))
             problems.append("docs/UNRESOLVED-REGISTER.md: no row for %s%s"
                             % (rel(g), " (FG%03d)" % fg if fg else ""))
-    # Presence alone is not enough. A regenerated register can be present and
-    # still carry a stale count for one guide (this happened: G3100 stayed at 17
-    # after its markers were edited to 16, and every check passed). Recompute
-    # each guide's markers from its own body and compare to the register row.
-    def _norm(x):
-        return re.sub(r"[^a-z0-9]", "", (x or "").lower())
 
-    def _measured(path):
-        text_body = read(path)
-        m13 = re.search(r"^## 13\. ", text_body, re.M)
-        body = text_body[:m13.start()] if m13 else text_body
-        body = re.sub(r"^\| *`?\[[A-Za-z ().-]+\]`? *\|.*$", "", body, flags=re.M)
-        names = ["Manufacturer-confirmed", "Field-verified",
-                 "Independently corroborated", "Community-reported", "Unresolved"]
-        # All five positions, in canonical order, including Corroborated.
-        return tuple(body.count("[%s]" % m) for m in names)
+    # --- column positions by header NAME, never by fixed index -----------
+    hdr_idx, header = register_header(text)
+    if hdr_idx is None or len(header) != len(REGISTER_COLUMNS):
+        # A missing/misordered column already failed C8; counts cannot be
+        # read against it, so stop here rather than mis-index.
+        return
+    col = {re.sub(r"\s+", " ", c.strip().lower()): i for i, c in enumerate(header)}
+    num_cols = [col[c.lower()] for c in REGISTER_COLUMNS[1:6]]
+    fr_idx = col.get("field reports")
 
-    # The register table is located by its header line, so a malformed row can
-    # be distinguished from prose that merely starts with a pipe.
-    reg_lines = text.splitlines()
-    hdr_idx = next((i for i, ln in enumerate(reg_lines)
-                    if re.match(r"^\|\s*Guide\s*\|", ln)), None)
-    reg_counts = {}
-    reg_fr = {}
-    if hdr_idx is not None:
-        header = [c.strip() for c in split_row(reg_lines[hdr_idx])]
-        corr_idx = next((i for i, c in enumerate(header)
-                         if "Independently corroborated" in c), None)
-        has_corr = corr_idx is not None
-        # Numeric columns are every header column after the label except the
-        # field-reports column.
-        num_cols = [i for i, c in enumerate(header)
-                    if i > 0 and "field report" not in c.lower()]
-        fr_idx = next((i for i, c in enumerate(header)
-                       if "field report" in c.lower()), None)
-        for ln in reg_lines[hdr_idx + 1:]:
-            if not ln.strip().startswith("|"):
-                break
-            cells = [c.strip() for c in split_row(ln)]
-            if all(re.fullmatch(r":?-{3,}:?", c) for c in cells if c):
-                continue  # the |---| separator row
-            if len(cells) < 2:
-                continue
-            label = cells[0]
-            vals, malformed = {}, []
-            for ci in num_cols:
-                cell = cells[ci] if ci < len(cells) else ""
-                if re.fullmatch(r"-?\d+", cell):
-                    vals[ci] = int(cell)
-                else:
-                    malformed.append((ci, cell))
-            if malformed:
-                # A data row (non-empty label) with a non-integer count cell
-                # used to be skipped silently. That let a malformed row pass.
-                if _norm(label):
-                    problems.append(
-                        "docs/UNRESOLVED-REGISTER.md: row '%s' has non-numeric "
-                        "count cell(s) %s; a malformed register row must not be "
-                        "skipped" % (label, malformed))
-                continue
-            key = _norm(label)
-            if key in reg_counts:
-                problems.append(
-                    "docs/UNRESOLVED-REGISTER.md: duplicate register row label "
-                    "'%s' (normalised '%s'); two rows cover the same guide and "
-                    "the second would silently overwrite the first" % (label, key))
-            if has_corr:
-                # Columns are (label, M, F, C, Cr, U, reports) by header.
-                five = (vals[num_cols[0]], vals[num_cols[1]], vals[num_cols[2]],
-                        vals[num_cols[3]], vals[num_cols[4]])
+    reg_counts, reg_fr = {}, {}
+    for label, cells in rows:
+        vals, malformed = {}, []
+        for ci in num_cols:
+            cell = cells[ci] if ci < len(cells) else ""
+            if re.fullmatch(r"-?\d+", cell):
+                vals[ci] = int(cell)
             else:
-                # Columns are (label, M, F, C, U, reports): Corroborated is
-                # absent, recorded as None so the check can call it out.
-                five = (vals[num_cols[0]], vals[num_cols[1]], None,
-                        vals[num_cols[2]], vals[num_cols[3]])
-            # The field-report count is generated from field-reports/*.md but was
-            # never validated: a row could claim 7 reports while only 1 existed and
-            # every check passed. Validate it like the other numeric columns.
-            if fr_idx is not None:
-                fr_cell = cells[fr_idx] if fr_idx < len(cells) else ''
-                if re.fullmatch(r'-?\d+', fr_cell):
-                    reg_fr[key] = int(fr_cell)
-                else:
-                    problems.append(
-                        "docs/UNRESOLVED-REGISTER.md: row '%s' has a "
-                        "non-numeric field-report count %r" % (label, fr_cell))
-            reg_counts[key] = five
+                malformed.append((header[ci], cell))
+        if malformed:
+            if repo_model.norm_label(label):
+                problems.append(
+                    "docs/UNRESOLVED-REGISTER.md: row '%s' has non-numeric "
+                    "count cell(s) %s; a malformed register row must not be "
+                    "skipped" % (label, malformed))
+            continue
+        if fr_idx is not None:
+            fr_cell = cells[fr_idx] if fr_idx < len(cells) else ""
+            if re.fullmatch(r"-?\d+", fr_cell):
+                reg_fr[label.lower()] = int(fr_cell)
+            else:
+                problems.append(
+                    "docs/UNRESOLVED-REGISTER.md: row '%s' has a non-numeric "
+                    "field-report count %r" % (label, fr_cell))
+        reg_counts[label.lower()] = tuple(vals[ci] for ci in num_cols)
 
+    # --- per-guide marker counts and field-report counts -----------------
     def five_dim(row):
-        # Render a register row for an error message; a missing Corroborated
-        # value is shown as 'n/a' rather than Python's None.
         return tuple("n/a" if v is None else v for v in row)
 
-    # A row whose Corroborated cell is absent (register not yet regenerated)
-    # carries None there: compare the four shared columns and flag the gap.
-    unmatched = set(reg_counts)
-
-    for g in guides:
-        relpath = os.path.relpath(g, os.path.join(REPO, "docs")).replace("\\", "/")
-        fg = mapping.get(relpath)
-        # Match a register row to this guide by ANY of: the FG tag appearing
-        # anywhere in the row label (rows are written "Name (FG012)"), the
-        # filename stem, or the guide H1 - all whitespace/punctuation normalised.
-        # Substring matching on the FG tag is essential: exact-normalising the
-        # whole label produced "tm3402fg012", which matched no candidate and
-        # silently skipped 19 of 27 guides.
-        fg_token = _norm("FG%03d" % fg) if fg is not None else None
-        stem = _norm(os.path.splitext(os.path.basename(g))[0])
-        h1n = _norm(guide_h1(g))
-        hit = None
-        for rowkey in reg_counts:
-            if fg_token and fg_token in rowkey:
-                hit = rowkey
-                break
-            if rowkey == stem or (h1n and rowkey == h1n):
-                hit = rowkey
-                break
-        if hit is None:
+    for label, g in row_of:
+        if g is None:
             continue
-        unmatched.discard(hit)
-
-        actual = _measured(g)
-        stored = reg_counts[hit]
-        if stored[2] is None:
-            # No Corroborated column in the register. Compare the four shared
-            # columns; a nonzero corroborated count cannot be validated through
-            # the register and is reported explicitly.
-            if (actual[0], actual[1], actual[3], actual[4]) != (stored[0], stored[1], stored[3], stored[4]):
-                problems.append(
-                    "docs/UNRESOLVED-REGISTER.md: row '%s' says %s but the guide "
-                    "body measures %s (Manufacturer, Field, Corroborated, "
-                    "Community, Unresolved)" % (hit, five_dim(stored), actual))
-            elif actual[2]:
-                problems.append(
-                    "docs/UNRESOLVED-REGISTER.md: row '%s' has no Independently-"
-                    "corroborated column but the guide body measures %d such "
-                    "marker(s); they are unvalidated. Regenerate the register "
-                    "with tools/rewrite_register.py" % (hit, actual[2]))
+        key = label.lower()
+        if key not in reg_counts:
             continue
-        if actual != stored:
+        c = repo_model.counts(g)
+        actual = tuple(c[m] for m in repo_model.MARKERS)
+        if actual != reg_counts[key]:
             problems.append(
                 "docs/UNRESOLVED-REGISTER.md: row '%s' says %s but the guide "
                 "body measures %s (Manufacturer, Field, Corroborated, "
-                "Community, Unresolved)" % (hit, stored, actual))
-
-        # The field-report count is not a body marker: it is derived from
-        # field-reports/*.md. Validate it against that count so a row cannot
-        # claim more reports than exist.
-        if hit in reg_fr and fg is not None:
-            want_fr = _reports_by_fg.get(fg, 0)
-            if reg_fr[hit] != want_fr:
+                "Community, Unresolved)" % (label, five_dim(reg_counts[key]),
+                                            five_dim(actual)))
+        fg = mapping.get(repo_model.guide_relpath(g))
+        if fg is not None and key in reg_fr:
+            want_fr = reports["by_fg"].get(fg, 0)
+            if reg_fr[key] != want_fr:
                 problems.append(
                     "docs/UNRESOLVED-REGISTER.md: row '%s' claims %d field "
                     "report(s) but %d published report(s) name FG%03d"
-                    % (hit, reg_fr[hit], want_fr, fg))
-
-    # A register row that matched no guide is leftover coverage (usually a
-    # guide deleted or renamed). Report it rather than leaving it inert.
-    for key in sorted(unmatched):
-        if any("fg" in key for _ in [0]) and re.search(r"\(fg\d{3}\)", key):
-            problems.append(
-                "docs/UNRESOLVED-REGISTER.md: row '%s' matches no guide file; "
-                "re-run tools/rewrite_register.py" % key)
-
-
+                    % (label, reg_fr[key], want_fr, fg))
 
 def check_enumeration(guides, mapping, problems):
     fgs = sorted(mapping.values())
@@ -734,15 +789,25 @@ def main():
     guides = guide_files()
     mapping = index_map()
     total = len(mapping)
-    # Number of guides with a documented installation == number of published reports.
-    # Derived, never hard-coded: add a report and the expected counts move with it.
-    reported = len([f for f in os.listdir(os.path.join(REPO, "field-reports"))
-                    if f.endswith(".md") and f != "README.md"])
+    # TWO distinct numbers, never one:
+    #   total_reports  - number of field-report files
+    #   covered_guides - number of DISTINCT guides with at least one report
+    # Every check that means "guides with a documented installation" uses
+    # covered_guides. Adding a second report for a guide already covered moves
+    # total_reports and must NOT move covered_guides. Both are measured by
+    # tools/repo_model.py, the same implementation the generator uses.
+    reports = repo_model.field_reports(mapping)
+    covered_guides = reports["covered_guides"]
+    for _fn, _links in reports["unresolved"]:
+        problems.append(
+            "field-reports/%s: no Related-guide link resolves to a numbered guide "
+            "(links: %s); the report cannot be counted against any guide"
+            % (_fn, ", ".join(_links) or "none"))
 
     check_tables(files, problems)
     check_changelog(problems, warnings)
     check_banners(files, problems)
-    check_prose_counts(total, reported, problems)
+    check_prose_counts(total, covered_guides, problems)
     check_register(guides, mapping, problems)
     check_enumeration(guides, mapping, problems)
     # The regression suite plants defects inside a copy of the tree; its
@@ -761,8 +826,10 @@ def main():
         if not problems:
             tags, _source = release_tags()
             print("Consistency checks clean: %d markdown files, %d guides in the "
-                  "index, %d guide files, newest release %s."
-                  % (len(files), total, len(guides), tags[-1] if tags else "none"))
+                  "index, %d guide files, %d field report(s) covering %d distinct "
+                  "guide(s), newest release %s."
+                  % (len(files), total, len(guides), reports["total_reports"],
+                     covered_guides, tags[-1] if tags else "none"))
     return 1 if problems else 0
 
 

@@ -14,12 +14,19 @@ See [`VERIFICATION-STANDARDS.md`](../VERIFICATION-STANDARDS.md) §5 for what Unr
 
 Regenerated from the guides after the final consolidation pass: the classification model was reduced
 to five and the qualified form withdrawn. All 27 numbered guides carry a row here: FG001-FG025
-were converted across batches 1-5, and FG026-FG027 were published from firsthand field reports. Do not hand-edit. Each figure is the count of markers actually present in that
+were converted across batches 1-5, and FG026-FG027 were published from firsthand field reports.
+Do not hand-edit: run `tools/rewrite_register.py`. Each figure is the count of markers actually present in that
 guide body; each guide section 13 is generated from them. The five classification counts AND the
 field-report count are validated: the five classifications against the guide body, the
-field-report count against the reports that name the guide in `field-reports/`. A row that
-disagrees, a duplicate row, or a row with a non-numeric count cell fails the evidence
-validators.
+field-report count against the `Related guide` links in `field-reports/`. A row that disagrees, a missing row, an orphaned row for an FG with no guide, a
+row whose label does not resolve to exactly one guide, a second row for the same guide under a
+different label, a row with a non-numeric count cell, a missing column, or a missing field-report
+column all fail the evidence validators.
+
+Two numbers are deliberately kept apart. **Total field reports** is the number of reports in
+`field-reports/`; **distinct guides covered** is the number of different guides those reports
+document. A guide with two reports counts once as a covered guide. Every count of "guides with a
+documented installation" on this page and in the README is the distinct-guide figure.
 
 | Guide | Manufacturer-confirmed | Field-verified | Independently corroborated | Community-reported | Unresolved | Field reports |
 |---|---|---|---|---|---|---|
