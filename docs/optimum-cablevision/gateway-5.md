@@ -144,7 +144,7 @@ FG018's question, not this guide's.
 provision a bridge on it, which port becomes the handoff, or whether the gateway keeps
 routing voice and TV. A local bridge menu has not been established either `[Unresolved]`.
 
-**Scope note.** The sequence below is the source research's *proposed* workflow for an
+**Scope note.** The sequence below is the underlying research's *proposed* workflow for an
 Optimum gateway, carried forward for continuity. It has not been performed on a Gateway 5.
 The one documented model of that name is a UBC1322BA00, so FG016 is the more specific
 guide and this procedure is a pointer to it, not a substitute. `[Unresolved]`
@@ -316,7 +316,7 @@ map is published:
 | # | Source | Publisher | Revision / date | Supports |
 |---|---|---|---|---|
 | 1 | Optimum "Gateway 5" installation instructions (install or replace a Gateway 5), document code COL0722OPT1322 | CSC Holdings, LLC (Optimum) | No revision letter; code COL0722OPT1322; (c) 2022 | Name, label example (Ubee UBC1322BA00 / Foxconn U10C10020), coax input, three-light readiness, eMTA MAC, two SSIDs, Altice One Mini re-pairing, return-equipment instruction |
-| 2 | Project research compilation, Optimum section | This project | 2026-12-06 | Prior proposed workflow and the open-item list; superseded by source 1 wherever they differ |
+| 2 | Earlier working notes for this repository | This project | 2026-12-06 | Prior proposed workflow and the open-item list; superseded by source 1 wherever they differ. Not an evidence source |
 
 **Retrieval status.** Source 1 **was retrieved and inspected** on 2026-12-06 from
 `https://www.optimum.net/cdn/static.tvlistings.optimum.net/ool/static/prod/documents/user-guides/Gateway_5_Install_Guide.pdf`
@@ -327,10 +327,9 @@ installation sheet, not a data sheet: it prints no DOCSIS revision, no port list
 speeds and no radio standard, which is why those rows are Unresolved. The document was
 not archived into this repository; a maintainer should archive a copy if it disappears
 from that URL. The "business install guide identifies UBC1322" association claimed in
-the source research was **not** independently retrieved and is not relied on here.
+earlier working notes was **not** independently retrieved and is not relied on here.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

@@ -1,12 +1,13 @@
 # Equipment Index
 
-**v0.1 — Preliminary.** All 27 numbered guides are converted and none is field-verified.
+**v0.2.1 — Preliminary.** Of the 27 numbered guides, FG001–FG025 are converted and FG026–FG027 are published from field reports; none is field-verified.
 Start at [README.md](../README.md) if you are new to the repository.
 
 Consolidated index of all 27 equipment field guides in this repository. These are the
 twenty-seven numbered guides FG001-FG027; a further row is a named sub-model or variant of
-one of them. Twenty-six of the numbered guides marked **converted** have been reworked
-into this repository's format with evidence classifications.
+one of them. Of the 27 numbered guides, FG001–FG025 are marked **converted**: reworked
+into this repository's format with evidence classifications. The remaining two, FG026 and
+FG027, are marked **published**: written directly from firsthand field reports.
 
 The guides were converted to this format in successive batches, and the conversion
 history is recorded in [`CHANGELOG.md`](../CHANGELOG.md). Conversion notes:
@@ -79,14 +80,18 @@ sources give them; where a designation is a marketing name rather than a unique 
 
 ## Status notes
 
-- **Converted (25 of 25).** All of FG001 through FG025. Every numbered source guide has
+- **Converted (25 of 27).** All of FG001 through FG025. Every numbered source guide has
   been reworked into this repository's format with the five evidence classifications.
   The count is taken from the table, not typed. Each converted guide carries the full
   evidence-marker discipline defined in
   [`VERIFICATION-STANDARDS.md`](../VERIFICATION-STANDARDS.md), and section 13 of each is
   machine-checked against the markers actually present in the guide body.
-- **Not converted (0).** No numbered source guide remains unconverted. The source
-  research documents themselves stay in the project research archive and are never modified.
+- **Published (2).** FG026 (Ubee UBC1338) and FG027 (TW-210X-A ONT) were not converted from
+  a research document; each was written from a published field report (FR-001, FR-002) and is
+  labelled `[Community-reported]`. "Published" means it went straight to release from firsthand
+  evidence, bypassing the conversion pipeline that FG001–FG025 went through.
+- **Not converted (0).** No numbered source guide remains unconverted. The underlying
+  research documents themselves are not part of this repository and are never modified here.
 - **Optimum cable guides (FG012-FG018).** None reaches `[Manufacturer-confirmed]`. In
   every case the manufacturer or ISP document is named in section 14 but was not
   retrieved, dated or quoted, so interface figures are recorded as

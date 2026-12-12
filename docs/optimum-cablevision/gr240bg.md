@@ -147,7 +147,7 @@ printed and no faster interface appears [Manufacturer-confirmed] — §2.4 and �
 A handoff through this gateway is limited to a single Gigabit port.
 [Unresolved] — the limit follows from the documented rate; it was not measured.
 
-**Multigigabit claims in community material are not supported.** Source research
+**Multigigabit claims in community material are not supported.** The underlying research
 noted independent reports claiming a faster port on this family. The inspected
 manual documents only Gigabit Ethernet. Do not plan for a faster handoff.
 [Community-reported] — the faster-port claim is community-level and the manual
@@ -200,7 +200,7 @@ activation and software download only
 Optimum account, if one exists, is therefore an Optimum provisioning action.
 [Unresolved]
 
-**Scope note.** The sequence is the source research's *proposed* workflow,
+**Scope note.** The sequence is the underlying research's *proposed* workflow,
 adapted to what is documented. It has not been performed and is [Unresolved]
 throughout.
 
@@ -439,8 +439,7 @@ model, so no item has been observed to pass.
 
 No Optimum document specific to this model was obtained.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

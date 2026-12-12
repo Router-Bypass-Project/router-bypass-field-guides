@@ -428,8 +428,7 @@ relationship between the two variants is community-reported.
 
 The inspected copy's SHA-256 prefix is recorded in `sources/README.md`; the document itself is not committed. URLs for the other references are not reproduced because none was re-verified.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

@@ -2,7 +2,6 @@
 name: Equipment request
 about: Request coverage for a device not currently documented
 title: "[EQUIPMENT] "
-labels: equipment-request
 ---
 
 ## Equipment

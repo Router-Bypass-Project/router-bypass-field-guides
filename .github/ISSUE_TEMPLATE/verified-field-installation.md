@@ -2,7 +2,6 @@
 name: Verified field installation
 about: Document a configuration you performed and verified on real hardware
 title: "[FIELD] "
-labels: field-report
 ---
 
 ## Hardware

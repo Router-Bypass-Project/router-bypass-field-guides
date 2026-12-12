@@ -399,8 +399,7 @@ is not committed.
 The retirement dates are reproduced as the source states them ("around August 23, 2024" and
 "around April 15, 2025"). They are approximate by the source's own wording.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

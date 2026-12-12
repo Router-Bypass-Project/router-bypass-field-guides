@@ -8,6 +8,70 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 ## [Unreleased]
 
+No unreleased changes.
+
+---
+
+## [0.2.1] - 2026-12-11
+
+Documentation and validation improvements. No guide content changed: every
+technical claim, classification marker and evidence caveat is as published in
+0.2.
+
+#### Fixed
+
+- **Verification decision flowchart** (`VERIFICATION-STANDARDS.md` section 7) had
+  no path for firsthand-but-incomplete evidence, contradicting the paragraph
+  added to section 4. The fork now routes such evidence to Community-reported.
+- **`ubc1338.md` section 6.2** described an unbridged gateway as holding the
+  public address "privately", which is not what an unbridged gateway does.
+  Corrected: it holds the public address on its own WAN and NATs the router.
+- **`g3100.md`** marked the coax WAN fact Manufacturer-confirmed in the table and
+  Community-reported in adjacent prose. Both now Manufacturer-confirmed, from
+  the inspected section 14 source.
+- **`ubc1338.md` section 4** voice and television rows now state that voice ran on
+  a separate eMTA and that coax video does not traverse the gateway, so neither
+  row reads as the gateway's own path having survived.
+- **Two malformed table rows**: `cr1000b.md` section 14 and `altice-one.md`
+  section 1 had cells missing from their rows.
+- **Stale version banners and guide counts** across `README.md`,
+  `docs/EQUIPMENT-INDEX.md` and the directory READMEs, including three
+  different guide counts stated in `EQUIPMENT-INDEX.md` alone.
+- **Unresolved register regenerated**: all 27 guides now have a row, with the
+  FG026/FG027 field-report counts preserved. The generator previously covered
+  15 of 27 guides and would have deleted 12 rows if run.
+- **Issue templates** referenced five GitHub labels that do not exist; the
+  `labels:` lines were removed rather than remapping to an unrelated label.
+- **17 guides** (and the unresolved register) referenced prior research material that a
+  public reader cannot see;
+  reworded to "underlying research". No citation was invented and no claim
+  changed meaning.
+
+#### Added
+
+- **`tools/check_consistency.py`** - seven checks the three existing validators
+  could not perform: markdown table shapes, CHANGELOG-vs-release-tag alignment,
+  stale version banners, prose guide counts, register coverage and per-guide
+  marker counts, guide enumeration, and private-string leakage.
+- **`tools/test_validators.py`** - 21 regression tests, each reproducing a real
+  defect found in the 2026-12-11 audit.
+
+#### Changed (tooling)
+
+- **`tools/rewrite_register.py`** now enumerates every guide under `docs/`
+  rather than a curated list, preserves field-report counts, and refuses to
+  shrink the register.
+
+
+---
+
+## [0.2] - 2026-12-11
+
+**Second release: the first firsthand procedures, and the first guides published from field
+reports rather than from the research library.** 27 field guides. Two procedures have been
+performed on real installations; none yet meets the Field-verified bar, because hardware
+revision and firmware were not recorded in either case.
+
 #### Added (publication)
 
 - **FG027 - Verizon Fios TW-210X-A ONT.** Direct ONT-to-router Ethernet: no bridge
@@ -30,6 +94,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 - `docs/optimum-cablevision/README.md` - guide count 15 to 16; the statement that no guide
   describes a working bridge-mode procedure is now qualified rather than absolute.
 - `docs/optimum-cablevision/gateway-6.md` - cross-reference to the UBC1338 guide.
+
 #### Added (foundation)
 
 - **One source table.** All fifteen inspected documents in a single table in

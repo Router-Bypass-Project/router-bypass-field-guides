@@ -2,7 +2,6 @@
 name: New workaround
 about: Propose a solution that is not currently documented
 title: "[WORKAROUND] "
-labels: workaround
 ---
 
 ## The problem

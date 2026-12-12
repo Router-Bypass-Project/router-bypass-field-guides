@@ -35,7 +35,7 @@ you change, and you must have the answer in writing before you rely on it.
 - **Multi-gigabit LAN.** Reported as a port below the four 1 Gbps LAN ports `[Community-reported]`
 - **Handoff port for a bridge.** Reported as the multi-gigabit port; also reported as 1 Gbps only `[Community-reported]`
 - **Link rate achieved in bridge.** A 10 GbE handoff reported after a gateway replacement `[Community-reported]`
-- **Fiber tiers offered.** Up to 8 Gbps in select areas (reported in the source research) `[Community-reported]`
+- **Fiber tiers offered.** Up to 8 Gbps in select areas (reported in the underlying research) `[Community-reported]`
 - **Cabling requirement.** Cat 6 or better with matching multi-gigabit equipment `[Community-reported]`
 
 **Identification cautions.**
@@ -124,7 +124,7 @@ Optimum enabling it on request, on a multi-gigabit port, with the address assign
 DHCP `[Community-reported]`. A local bridge setting is reported not to be available to the
 customer `[Community-reported]`.
 
-**Scope note.** The sequence is the source research's *proposed* workflow. It has not
+**Scope note.** The sequence is the underlying research's *proposed* workflow. It has not
 been performed on this hardware, and the port and rate are unconfirmed. `[Unresolved]`
 
 **Step 0 — record before touching anything.**
@@ -300,8 +300,7 @@ claim is **withdrawn** here: the two reports concern different things (a support
 naming a port, and a customer describing a successful swap) and do not establish the same
 behavior on the same hardware. They are recorded separately as single community reports.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

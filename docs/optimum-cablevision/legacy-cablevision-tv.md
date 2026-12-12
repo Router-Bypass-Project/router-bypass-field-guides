@@ -70,7 +70,7 @@ When in doubt, choose the weaker classification.
 | Ethernet / MoCA ports on set-tops | No universal LAN or MoCA requirement established | None | [Unresolved] |
 
 **No manufacturer document was retrieved for any unit in this family.** Every row
-above is a role statement from the source research, not a datasheet. No port
+above is a role statement from the underlying research, not a datasheet. No port
 count, link rate, MoCA version, or DVR capacity is recorded here, because
 inventing a plausible specification is the failure this guide exists to avoid.
 [Unresolved]
@@ -194,7 +194,7 @@ network change the source supports alongside them is the router-only change in
 **Prerequisites.** A full inventory; an Optimum ticket number; customer agreement
 to a possible interruption; the original configuration written down.
 
-**Scope note.** The sequence below is the source research's *proposed* workflow. It
+**Scope note.** The sequence below is the underlying research's *proposed* workflow. It
 has not been performed and is [Unresolved] throughout. It is deliberately short
 because the source's own position is that the television path should be left
 alone.
@@ -414,7 +414,7 @@ equipment, so no item has been observed to pass.
 | 5 | Optimum app requirements | Optimum | Not recorded; **not retrieved** | App and in-home streaming dependency (referenced only) |
 
 **Retrieval status.** None of the five sources was opened. Each is named in the
-source research with a description of what it says, and none carries a
+underlying research with a description of what it says, and none carries a
 revision, a date or a quoted passage in the material available for this
 compilation. Attempts to reach Optimum's public support material during this
 revision found no customer-facing page for these retired units that could be
@@ -424,8 +424,7 @@ that shapes the deployment decision — a direct coax feed to the set-top — is
 description of a document that was not read, and is recorded as
 [Community-reported] with that limitation stated where it appears.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

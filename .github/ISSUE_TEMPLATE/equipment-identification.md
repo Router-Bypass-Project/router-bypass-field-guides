@@ -2,7 +2,6 @@
 name: Equipment identification
 about: Help confirm a model, hardware revision, or distinguish similar units
 title: "[IDENTIFY] "
-labels: equipment-identification
 ---
 
 ## What needs identifying

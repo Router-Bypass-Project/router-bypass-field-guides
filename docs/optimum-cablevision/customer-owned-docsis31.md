@@ -94,7 +94,7 @@ address and is not a way to multiply throughput. `[Unresolved]`
 **Bridge mode does not apply.** A standalone modem has no routing function. If the
 unit appears to route, it is not an S33/S34.
 
-**Scope note.** The sequence is the source research's *proposed* activation and
+**Scope note.** The sequence is the underlying research's *proposed* activation and
 handoff workflow; it has not been performed and is `[Unresolved]` throughout.
 
 1. Confirm with Optimum that the exact modem and hardware revision will be
@@ -230,8 +230,7 @@ eligibility and the no-voice rule rest on it and are unresolved. Source 4 is hos
 another ISP (Cox) and supports only the reported S34 filter behavior. No URL is
 reproduced because none was re-verified.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

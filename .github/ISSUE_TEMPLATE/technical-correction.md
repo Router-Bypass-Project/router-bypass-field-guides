@@ -2,7 +2,6 @@
 name: Technical correction
 about: Report an error in a field guide
 title: "[CORRECTION] "
-labels: correction
 ---
 
 ## Which guide

@@ -31,7 +31,7 @@ markers; this summary carries none.
 | Interface / feature | Field identification | Classification |
 |---|---|---|
 | Main unit | Record exact model, revision, firmware, coax input, Ethernet ports, HDMI, and telephone connections present | `[Unresolved]` — no official main-unit document was identified or opened |
-| Mini | Replacing an Altice One Mini (COL420OPTMINISWAP, opened for this revision) shows an RF coax port, a TV/OUT HDMI port, and an SD card slot `[Manufacturer-confirmed]`; the same guide's 5 GHz WPS-to-gateway pairing step is `[Community-reported]` |
+| Mini | Replacing an Altice One Mini (COL420OPTMINISWAP, opened for this revision) shows an RF coax port, a TV/OUT HDMI port, and an SD card slot | `[Manufacturer-confirmed]`; the same guide's 5 GHz WPS-to-gateway pairing step is `[Community-reported]` |
 | Ethernet speeds | Exact model-specific port speeds and bridge handoff are unresolved. Verify the label and the negotiated link | `[Unresolved]` |
 | Wireless | Mini setup uses WPS pairing to an ISP gateway or main unit | `[Community-reported]` — the pairing step appears in the inspected Mini replacement guide; it is a procedure, and a second source has not been checked |
 
@@ -319,9 +319,8 @@ counted twice. Recompute after any edit; do not hand-adjust.
 | 2 | *Replacing an Altice One Mini* (COL420OPTMINISWAP) | Optimum | Document code COL420OPTMINISWAP; no revision or date printed; **retrieved and inspected** for this revision | Mini hardware (RF coax, TV/OUT HDMI, SD card slot), WPS pairing step |
 | 3 | Optimum TV Box self-install guide | Optimum | Not recorded — title only | 5 GHz WPS pairing to an ISP gateway |
 
-Each citation corresponds to a numbered reference in the project research compilation (a
-preliminary technical reference, not a completed field study). Links are not fabricated;
-the SHA-256 of each document that was actually opened is recorded in `sources/README.md`.
+Only source 2 was opened; sources 1 and 3 are named only. Links are not fabricated; the
+SHA-256 of each document that was actually opened is recorded in `sources/README.md`.
 
 **Retrieval status.**
 
@@ -340,11 +339,10 @@ press the WPS button on the Altice One gateway or on the Mini.
   opened; the WPS pairing claim is community-reported in both section 1 and section 8.
 
 The inspected copy's SHA-256 prefix is recorded in `sources/README.md`; the document itself
-is not committed. An official Optimum support page was referenced in the source research;
+is not committed. An official Optimum support page was referenced in the underlying research;
 its URL is not reproduced here because it was not re-verified.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

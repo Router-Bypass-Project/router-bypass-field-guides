@@ -178,7 +178,10 @@ that is often the most useful sentence in the guide.
 Is it in official documentation?
   YES -> Manufacturer-confirmed
   NO  -> Did you reproduce it yourself?
-          YES -> Field-verified
+          YES -> Did you record every field the section 2 table requires
+                 (including revision and firmware)?
+                 YES -> Field-verified
+                 NO  -> Community-reported (firsthand, incomplete)
           NO  -> Do two unconnected sources agree?
                   YES -> Independently corroborated
                   NO  -> Is it a single credible report?

@@ -1,10 +1,11 @@
 # ISP Router Bypass Field Guides
 
-**v0.1 — Preliminary research. One field report published.**
+**v0.2.1 — Preliminary research. Two field reports published.**
 
 > ## ⚠ Read this before anything else
 >
-> **Two procedures have been performed on real installations. Twenty-five guides remain untested.**
+> **Two procedures have been performed on real installations. 25 of the 27 guides have no
+> documented installation, and no guide is Field-verified.**
 >
 > - **Field reports received: two.**
 >   [`FR-001`](field-reports/2026-08-01-optimum-ubc1338.md) — Optimum enabling bridge
@@ -76,7 +77,7 @@ Section 13 counts them; section 14 cites the documents they rest on. If a step i
 | Find the guide for a specific box | [`docs/EQUIPMENT-INDEX.md`](docs/EQUIPMENT-INDEX.md) — model-by-model index |
 | See everything still unknown | [`docs/UNRESOLVED-REGISTER.md`](docs/UNRESOLVED-REGISTER.md) — the research register |
 | Understand the evidence labels | [Evidence classifications](#evidence-classifications) below, then [`VERIFICATION-STANDARDS.md`](VERIFICATION-STANDARDS.md) |
-| Know what is in v0.1 | [`CHANGELOG.md`](CHANGELOG.md) — release notes |
+| Know what changed in the latest release | [`CHANGELOG.md`](CHANGELOG.md) — release notes |
 | Report what you saw on your own equipment | [Submit a field report](#how-to-submit-something-in-plain-english) — no Git needed |
 | Contribute a correction or a field report | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | See where the documents came from | [`sources/`](sources/) — provenance and hashes |
@@ -86,7 +87,7 @@ Section 13 counts them; section 14 cites the documents they rest on. If a step i
 
 ## The 27 field guides
 
-Every guide is linked below. Each states its own evidence section; one carries a firsthand field
+Every guide is linked below. Each states its own evidence section; two carry a firsthand field
 experience and the rest are untested. Guides
 marked *(retired)* document equipment no longer issued and contain no bypass procedure.
 
@@ -172,8 +173,8 @@ Definitions, requirements, and how a label changes are in
 | **Community-reported** | A single credible report, not yet reproduced |
 | **Unresolved** | An open question. **Not a procedure** — do not attempt it |
 
-Current state: **zero** Field-verified claims anywhere, one family of guides (FG012–FG018) with no
-Manufacturer-confirmed claim at all, and two retired-equipment guides with no bypass procedure
+Current state: **zero** Field-verified claims anywhere, eleven guides with no
+Manufacturer-confirmed claim at all (FG009, FG012–FG019, FG025, FG026 and FG027), and two retired-equipment guides with no bypass procedure
 whatsoever. Per-guide counts are in the [status summary](docs/UNRESOLVED-REGISTER.md#status-summary)
 of the register.
 
@@ -204,6 +205,7 @@ CHANGELOG.md               Release notes (Keep a Changelog)
 CONTRIBUTING.md            How to contribute; the redaction rule
 VERIFICATION-STANDARDS.md  The five classifications, in full
 LICENSING.md               Licensing policy
+LICENSE                    The full CC BY 4.0 licence text
 CODE_OF_CONDUCT.md
 docs/
   EQUIPMENT-INDEX.md       Model-by-model index of all 27 guides

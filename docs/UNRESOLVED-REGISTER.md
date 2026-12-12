@@ -13,8 +13,8 @@ See [`VERIFICATION-STANDARDS.md`](../VERIFICATION-STANDARDS.md) §5 for what Unr
 ## Status summary
 
 Regenerated from the guides after the final consolidation pass: the classification model was reduced
-to five and the qualified form withdrawn, and all 25 numbered guides were converted across
-batches 1-5. Do not hand-edit. Each figure is the count of markers actually present in that
+to five and the qualified form withdrawn. All 27 numbered guides carry a row here: FG001-FG025
+were converted across batches 1-5, and FG026-FG027 were published from firsthand field reports. Do not hand-edit. Each figure is the count of markers actually present in that
 guide body; each guide section 13 is generated from them; a total that does not match the
 body fails the evidence validators.
 
@@ -22,11 +22,14 @@ body fails the evidence validators.
 |---|---|---|---|---|---|
 | CR1000A | 9 | 0 | 19 | 46 | 0 |
 | CR1000B | 9 | 0 | 15 | 64 | 0 |
-| G3100 | 10 | 0 | 17 | 63 | 0 |
+| G3100 | 10 | 0 | 16 | 63 | 0 |
 | G1100 | 6 | 0 | 12 | 61 | 0 |
 | MI424WR | 9 | 0 | 15 | 70 | 0 |
 | Westell 9100EM | 9 | 0 | 11 | 63 | 0 |
-| Altice One | 2 | 0 | 7 | 47 | 0 |
+| Legacy TV (FG007) | 3 | 0 | 23 | 46 | 0 |
+| Quantum TV VMS1100/IPC1100 (FG008) | 14 | 0 | 9 | 73 | 0 |
+| Fios TV One VMS4100/IPC4100 (FG009) | 0 | 0 | 14 | 74 | 0 |
+| Fios TV+ VMS4100ATV/Stream (FG010) | 8 | 0 | 3 | 80 | 0 |
 | TM1602G | 12 | 0 | 5 | 40 | 0 |
 | TM3402 (FG012) | 0 | 0 | 2 | 63 | 0 |
 | F@st 5260CV (FG013) | 0 | 0 | 16 | 45 | 0 |
@@ -34,19 +37,16 @@ body fails the evidence validators.
 | UBC1319 (FG015) | 0 | 0 | 13 | 45 | 0 |
 | UBC1322 (FG016) | 0 | 0 | 15 | 46 | 0 |
 | UBC1326 (FG017) | 0 | 0 | 12 | 45 | 0 |
-| UBC1338 (FG026) | 0 | 0 | 19 | 10 | 1 |
-| TW-210X-A ONT (FG027) | 0 | 0 | 19 | 6 | 1 |
 | Customer-owned DOCSIS 3.1 (FG018) | 0 | 0 | 13 | 39 | 0 |
 | Legacy Cablevision TV (FG019) | 0 | 0 | 11 | 56 | 0 |
+| Altice One | 2 | 0 | 7 | 47 | 0 |
 | Fiber Gateway GR140DG (FG021) | 27 | 0 | 2 | 59 | 0 |
 | Fiber Gateway GR240BG (FG022) | 21 | 0 | 3 | 66 | 0 |
 | Gateway 5 (FG023) | 24 | 0 | 2 | 50 | 0 |
 | Gateway 6 (FG024) | 13 | 0 | 2 | 50 | 0 |
 | Fiber Gateway 6 Max (FG025) | 0 | 0 | 21 | 46 | 0 |
-| Legacy TV (FG007) | 3 | 0 | 23 | 46 | 0 |
-| Quantum TV VMS1100/IPC1100 (FG008) | 14 | 0 | 9 | 73 | 0 |
-| Fios TV One VMS4100/IPC4100 (FG009) | 0 | 0 | 14 | 74 | 0 |
-| Fios TV+ VMS4100ATV/Stream (FG010) | 8 | 0 | 3 | 80 | 0 |
+| UBC1338 (FG026) | 0 | 0 | 19 | 10 | 1 |
+| TW-210X-A ONT (FG027) | 0 | 0 | 19 | 6 | 1 |
 
 **Field reports received: two.** `FR-001` records Optimum enabling bridge mode
 remotely on a Ubee UBC1338; `FR-002` records a Verizon Fios TW-210X-A ONT connected
@@ -151,7 +151,7 @@ record the label on the unit and not rely on the guide's naming.
 
 Four Optimum integrated gateways in this repository (TG1672G, UBC1319, UBC1322, UBC1326)
 are documented as bypassable **only** through ISP-provisioned bridge mode, because none of
-the source research establishes a local bridge menu on the Optimum build. **One guide now records
+the underlying research establishes a local bridge menu on the Optimum build. **One guide now records
 such an instance** - `ubc1338.md`, on the UBC1338, from a firsthand installer account.
 That does not extend to TG1672G, UBC1319, UBC1322 or UBC1326, and the handoff port was not
 recorded even for the UBC1338. For those four models no confirmed instance exists, and none
@@ -386,4 +386,4 @@ activation without the Verizon router.
 
 ---
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-11_

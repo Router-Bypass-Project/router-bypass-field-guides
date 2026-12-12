@@ -110,7 +110,7 @@ against a live installation.
 or report in the source establishes that the 5260CV exposes a true bridge. The
 preferred path does not need one: removing the router is the bypass. `[Unresolved]`
 
-**Scope note.** The sequence below is the source research's *proposed* workflow. It
+**Scope note.** The sequence below is the underlying research's *proposed* workflow. It
 has not been performed for this guide and is `[Unresolved]` throughout.
 
 **Preflight**
@@ -265,8 +265,7 @@ community-level reports, which is why section 1 records them as such and not as 
 manufacturer statement. Source 3 concerns a related generic model and supports nothing
 here. No URL is reproduced because none was re-verified.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

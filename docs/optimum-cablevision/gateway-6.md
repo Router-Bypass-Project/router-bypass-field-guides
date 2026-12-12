@@ -137,7 +137,7 @@ accounts, because whether a Gateway 6 account is on coax DOCSIS at all is unreso
 **Bridge mode.** Nothing retrieved establishes a bridge on either box, the handoff port,
 or what remains routed. A local bridge menu is not established `[Unresolved]`.
 
-**Scope note.** The sequence below is the source research's *proposed* workflow. It has
+**Scope note.** The sequence below is the underlying research's *proposed* workflow. It has
 not been performed on either box and it is deliberately thin, because the identification
 work has to happen first. `[Unresolved]`
 
@@ -308,8 +308,7 @@ therefore support nothing in this guide and are not cited as evidence. No Gatewa
 install-guide PDF exists at the Optimum user-guide path probed (HTTP 404 for four
 plausible filenames), and no Gateway 6 data sheet was found.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 

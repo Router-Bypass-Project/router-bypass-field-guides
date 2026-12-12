@@ -205,7 +205,7 @@ the manual returns the IPTV transport statement and a guest-network bridge name
 and nothing else. If a bridge exists on an Optimum account, it is an Optimum
 provisioning action, and only Optimum can confirm or perform it. [Unresolved]
 
-**Scope note.** The sequence below is the source research's *proposed* workflow,
+**Scope note.** The sequence below is the underlying research's *proposed* workflow,
 adapted to what the manual documents. It has not been performed and is
 [Unresolved] throughout.
 
@@ -462,8 +462,7 @@ No Optimum document specific to this model was obtained. Optimum does not appear
 to publish one, and its general support site was consulted but contains no
 model-specific bridge or handoff page that could be cited.
 
-**Derivation statement.** Consolidated from project research and from the
-external sources cited in section 14. It is a technical reference, not a field
+**Derivation statement.** Consolidated from the external sources cited in section 14. It is a technical reference, not a field
 study. No installation described in this guide was performed under the
 field-verification standard.
 
