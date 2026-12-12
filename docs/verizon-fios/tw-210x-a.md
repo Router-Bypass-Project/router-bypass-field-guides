@@ -179,10 +179,10 @@ A successful installation shows:
 
 1. Router WAN interface holds a public IPv4 address
 2. Internet reachable without NAT traversal problems
-3. WAN link negotiated at the expected speed (link speed, not throughput)
-4. Router WAN link up at 10 GbE on the port observed here
+3. WAN link up at the speed the port is capable of — 10 GbE on the port observed here
+   (link speed, not throughput)
 
-Items 1 through 4 were confirmed on the documented installation. **Throughput was not an
+Items 1 through 3 were confirmed on the documented installation. **Throughput was not an
 acceptance criterion**: the logged speed figures (section 6.3) exceeded the nominal tier and
 remain unexplained, so they were inconsistent with the tier and are recorded as an open question,
 not a check that passed.

@@ -80,6 +80,12 @@ sources give them; where a designation is a marketing name rather than a unique 
 
 ## Status notes
 
+- **FG013 device class.** The index records FG013 as a router, not a modem, because
+  `sagemcom-5260cv.md` section 1 records the unit as a Wi-Fi router that is not a DOCSIS
+  modem and not a telephony endpoint, and none of its three section 14 sources was opened
+  to establish anything further. The previous "cable modem / gateway" wording asserted
+  more than any source supports.
+
 - **Converted (25 of 27).** All of FG001 through FG025. Every numbered source guide has
   been reworked into this repository's format with the five evidence classifications.
   The count is taken from the table, not typed. Each converted guide carries the full

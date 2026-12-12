@@ -51,7 +51,14 @@ def sandbox(with_reachable_origin=True):
     subprocess.run(["git", "-c", "user.email=t@example.invalid", "-c",
                     "user.name=test", "commit", "-qm", "base"],
                    cwd=dest, check=True)
-    subprocess.run(["git", "tag", "v0.2"], cwd=dest, check=True)
+    # Tag the sandbox with the version the tree actually advertises, not a fixed
+    # literal. A release that bumps the banner (v0.2.2) must still be exercised by
+    # the banner check; pinning v0.2 here meant the suite only ever proved
+    # v0.2 > v0.1 and never the version pair the release condition relies on.
+    with open(os.path.join(dest, "README.md"), encoding="utf-8") as fh:
+        _ban = re.search(r"^\*\*v(\d+\.\d+(?:\.\d+)?)", fh.read(), re.M)
+    _tag = "v" + (_ban.group(1) if _ban else "0.2")
+    subprocess.run(["git", "tag", _tag], cwd=dest, check=True)
     # A reachable "origin" is part of a correct fixture: with no origin the
     # release-tag check (correctly) reports that it verified against LOCAL tags
     # only, which would make every clean-tree assertion fail for the wrong
@@ -196,6 +203,24 @@ class ConsistencyChecks(unittest.TestCase):
         mutate(self.root, "README.md", live, stale)
         self.assertCaught("banner says v0.1")
 
+    def test_banner_check_uses_the_live_release_not_a_pinned_version(self):
+        """M-1: the banner check must fire for the version pair being released.
+
+        The fixture tags whatever the banner advertises. If that were pinned to
+        an old literal, the suite would only ever prove v0.2 > v0.1 and a defect
+        in the v0.2.1-vs-v0.2.2 comparison could ship unnoticed.
+        """
+        with open(os.path.join(self.root, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+        m = re.search(r"^\*\*v(\d+)\.(\d+)\.(\d+)", readme, re.M)
+        self.assertIsNotNone(m, "banner is not a three-part version")
+        major, minor, patch = (int(m.group(i)) for i in (1, 2, 3))
+        self.assertGreater(patch, 0, "fixture must advertise a patch release")
+        prev = "**v%d.%d.%d" % (major, minor, patch - 1)
+        live = "**v%d.%d.%d" % (major, minor, patch)
+        mutate(self.root, "README.md", live, prev)
+        self.assertCaught("banner says v%d.%d.%d" % (major, minor, patch - 1))
+
     def test_new_field_report_moves_expected_counts(self):
         """Counts are derived from published reports, not hard-coded to 2.
 
@@ -246,9 +271,20 @@ class ConsistencyChecks(unittest.TestCase):
 
     # --- V-03 -----------------------------------------------------------
     def test_changelog_missing_dated_release(self):
-        mutate(self.root, "CHANGELOG.md", "## [0.2] - 2026-12-11",
-               "## [Unreleased]")
-        self.assertCaught("no '## [0.2] - YYYY-MM-DD' dated section")
+        # The fixture tags whatever version the banner advertises, so remove THAT
+        # version's dated section rather than a pinned "0.2" literal.
+        with open(os.path.join(self.root, "README.md"), encoding="utf-8") as fh:
+            _m = re.search(r"^\*\*v(\d+\.\d+(?:\.\d+)?)", fh.read(), re.M)
+        ver = _m.group(1)
+        with open(os.path.join(self.root, "CHANGELOG.md"),
+                  encoding="utf-8") as fh:
+            _txt = fh.read()
+        _hdr = re.search(r"^## \[" + re.escape(ver) + r"\] - \d{4}-\d{2}-\d{2}$",
+                         _txt, re.M)
+        self.assertIsNotNone(_hdr,
+                             "no dated CHANGELOG section for v" + ver)
+        mutate(self.root, "CHANGELOG.md", _hdr.group(0), "## [Unreleased]")
+        self.assertCaught("no '## [" + ver + "] - YYYY-MM-DD' dated section")
 
     # --- enumeration ----------------------------------------------------
     def test_guide_file_missing_from_index(self):
@@ -306,7 +342,12 @@ class ConsistencyChecks(unittest.TestCase):
     def test_ir18_ls_remote_failure_no_local_tags_is_fatal(self):
         """IR-18: with no remote and no local tags there is nothing to verify."""
         self._offline_root()
-        subprocess.run(["git", "tag", "-d", "v0.2"], cwd=self.root, check=False)
+        # Delete whatever tag the fixture created (it follows the live banner).
+        _tags = subprocess.run(["git", "tag", "--list"], cwd=self.root,
+                               capture_output=True, text=True).stdout.split()
+        for _t in _tags:
+            subprocess.run(["git", "tag", "-d", _t], cwd=self.root,
+                           check=False)
         proc = subprocess.run(
             [sys.executable, os.path.join(self.root, "tools",
                                           "check_consistency.py")],
@@ -363,6 +404,20 @@ class ConsistencyChecks(unittest.TestCase):
                "| G3100 | 10 | 0 | 1 | 16 | 63 | 0 |")
         self.assertCaught("but the guide body measures (10, 0, 0, 16, 63)")
 
+    def test_ir21_corroborated_marker_in_guide_body_is_validated(self):
+        """IR-21, body side: a marker added to a guide must fail the row.
+
+        The sibling test proves a register row that OVERCOUNTS is caught.
+        This proves the other direction: a marker present in the guide body
+        but absent from the register row is also caught, which is the case a
+        contributor introduces by editing the guide.
+        """
+        mutate(self.root, "docs/verizon-fios/g3100.md",
+               "## 1. Equipment identification",
+               "A corroborated-only sentence. "
+               "`[Independently corroborated]`\n\n"
+               "## 1. Equipment identification")
+        self.assertCaught("but the guide body measures (10, 0, 1, 16, 63)")
     def test_ir22_duplicate_register_row_fails(self):
         """IR-22: two rows for one guide were collapsed by a dict; now fail."""
         text = self._register_text()

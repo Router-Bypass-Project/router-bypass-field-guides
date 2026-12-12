@@ -15,8 +15,9 @@ See [`VERIFICATION-STANDARDS.md`](../VERIFICATION-STANDARDS.md) §5 for what Unr
 Regenerated from the guides after the final consolidation pass: the classification model was reduced
 to five and the qualified form withdrawn. All 27 numbered guides carry a row here: FG001-FG025
 were converted across batches 1-5, and FG026-FG027 were published from firsthand field reports. Do not hand-edit. Each figure is the count of markers actually present in that
-guide body; each guide section 13 is generated from them; a total that does not match the
-body fails the evidence validators.
+guide body; each guide section 13 is generated from them. The five classification counts AND the
+field-report count are validated against the guide body; a row that disagrees, a duplicate
+row, or a row with a non-numeric count cell fails the evidence validators.
 
 | Guide | Manufacturer-confirmed | Field-verified | Independently corroborated | Community-reported | Unresolved | Field reports |
 |---|---|---|---|---|---|---|

@@ -267,7 +267,7 @@ here. No URL is reproduced because none was re-verified.
 
 **Derivation statement.** This guide is a technical reference compiled from the sources
 listed in section 14; no installation described here was performed under the
-field-verification standard. Source count and retrieval state per section 14: **inspection would be required before any of it could move to Manufacturer-confirmed. None of the documents named above was inspected for the purpose of this 0.2.2 revision;
+field-verification standard. None of the three sources was inspected, so none of the claims here can move to Manufacturer-confirmed on the strength of this guide. Source count and retrieval state per section 14: three sources named, none opened; none of the documents named above was inspected for the purpose of this 0.2.2 revision;
 the states recorded are those of the 0.1 conversion and section 14 is unchanged.
 
 ---
