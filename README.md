@@ -1,6 +1,6 @@
 # ISP Router Bypass Field Guides
 
-**v0.2.1 — Preliminary research. Two field reports published.**
+**v0.2.2 — Preliminary research. Two field reports published.**
 
 > ## ⚠ Read this before anything else
 >

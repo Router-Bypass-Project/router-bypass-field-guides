@@ -1,6 +1,6 @@
 # Equipment Index
 
-**v0.2.1 — Preliminary.** Of the 27 numbered guides, FG001–FG025 are converted and FG026–FG027 are published from field reports; none is field-verified.
+**v0.2.2 — Preliminary.** Of the 27 numbered guides, FG001–FG025 are converted and FG026–FG027 are published from field reports; none is field-verified.
 Start at [README.md](../README.md) if you are new to the repository.
 
 Consolidated index of all 27 equipment field guides in this repository. These are the
