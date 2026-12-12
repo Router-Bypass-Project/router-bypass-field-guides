@@ -4,12 +4,16 @@
 
 > ## ⚠ Read this before anything else
 >
-> **One procedure has been performed on a real installation. Twenty-five have not.**
+> **Two procedures have been performed on real installations. Twenty-five guides remain untested.**
 >
-> - **Field reports received: one.** [`FR-001`](field-reports/2026-08-01-optimum-ubc1338.md)
->   covers Optimum enabling bridge mode remotely on a Ubee UBC1338. It is published under
->   `[Community-reported]` because the hardware revision and firmware were not recorded, so
->   every guide still carries a `[Field-verified]` count of 0.
+> - **Field reports received: two.**
+>   [`FR-001`](field-reports/2026-08-01-optimum-ubc1338.md) — Optimum enabling bridge
+>   mode remotely on a Ubee UBC1338.
+>   [`FR-002`](field-reports/2026-03-01-verizon-fios-tw-210x-a.md) — Verizon Fios 5 Gig,
+>   TW-210X-A ONT direct to a customer router.
+>   Both are published under `[Community-reported]`: single installations where hardware
+>   revision and firmware were not recorded, so every guide still carries a
+>   `[Field-verified]` count of 0.
 > - **15 official documents inspected** (13 with a full SHA-256, 1 with a prefix only,
 >   1 read as text only).
 >   Everything else is `[Community-reported]` or `[Unresolved]`.
@@ -28,7 +32,7 @@
 
 ## What this repository is
 
-You are reading a set of 26 reference guides to the equipment **Verizon Fios** and **Optimum**
+You are reading a set of 27 reference guides to the equipment **Verizon Fios** and **Optimum**
 (formerly Cablevision) put in residential homes, written for the person standing in front of
 the box. Each guide says what the device is, what its ports and settings actually do, what is
 documented about stepping it aside or putting it into a pass-through role, and what nobody has
@@ -80,13 +84,13 @@ Section 13 counts them; section 14 cites the documents they rest on. If a step i
 
 ---
 
-## The 26 field guides
+## The 27 field guides
 
 Every guide is linked below. Each states its own evidence section; one carries a firsthand field
 experience and the rest are untested. Guides
 marked *(retired)* document equipment no longer issued and contain no bypass procedure.
 
-### Verizon Fios — routers (6)
+### Verizon Fios — routers and ONT (7)
 
 | Guide | Device |
 |---|---|
@@ -96,6 +100,8 @@ marked *(retired)* document equipment no longer issued and contain no bypass pro
 | FG004 | [Quantum Gateway G1100](docs/verizon-fios/g1100.md) |
 | FG005 | [Actiontec MI424WR](docs/verizon-fios/mi424wr.md) |
 | FG006 | [Westell 9100EM](docs/verizon-fios/westell-9100em.md) |
+| FG027 | [Verizon Fios TW-210X-A ONT](docs/verizon-fios/tw-210x-a.md) *(firsthand field report)* |
+
 
 ### Verizon Fios — television (4)
 
@@ -142,7 +148,7 @@ marked *(retired)* document equipment no longer issued and contain no bypass pro
 | FG019 | [Legacy Cablevision television equipment *(retired)*](docs/optimum-cablevision/legacy-cablevision-tv.md) |
 | FG020 | [Altice One / Altice One Mini](docs/optimum-cablevision/altice-one.md) |
 
-That is 26 guides: 10 Verizon Fios and 16 Optimum. Sub-model rows (for example UBC1322AA / BA,
+That is 27 guides: 11 Verizon Fios and 16 Optimum. Sub-model rows (for example UBC1322AA / BA,
 SURFboard S33 / S34) live inside their parent guide and are enumerated in
 [`docs/EQUIPMENT-INDEX.md`](docs/EQUIPMENT-INDEX.md).
 
@@ -200,12 +206,12 @@ VERIFICATION-STANDARDS.md  The five classifications, in full
 LICENSING.md               Licensing policy
 CODE_OF_CONDUCT.md
 docs/
-  EQUIPMENT-INDEX.md       Model-by-model index of all 26 guides
+  EQUIPMENT-INDEX.md       Model-by-model index of all 27 guides
   UNRESOLVED-REGISTER.md   Every open question, consolidated
-  verizon-fios/            10 Verizon Fios guides
-  optimum-cablevision/     15 Optimum guides
+  verizon-fios/            11 Verizon Fios guides
+  optimum-cablevision/     16 Optimum guides
   general/                 Cross-ISP material (not published yet)
-field-reports/             Sanitized reports from real installations (currently empty)
+field-reports/             Sanitized reports from real installations (2 published)
 equipment-images/          Photographs (none included — see LICENSING.md)
 sources/                   Provenance: inspected documents and SHA-256 hashes
 .github/                   Issue and PR templates, and the forms linked in "How to submit"

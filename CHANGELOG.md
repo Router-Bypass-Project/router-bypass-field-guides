@@ -10,6 +10,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 #### Added (publication)
 
+- **FG027 - Verizon Fios TW-210X-A ONT.** Direct ONT-to-router Ethernet: no bridge
+  mode, no VLAN tagging, no MAC cloning. Published as `[Community-reported]`: a
+  single installation, and ONT hardware revision and firmware were not recorded,
+  so the field-verified bar in `VERIFICATION-STANDARDS.md` section 2 is not met.
+- **Field report FR-002.** Sanitized standalone installation record for the same work.
+- `docs/EQUIPMENT-INDEX.md` - FG027 row; guide count 26 to 27.
+- `README.md` and `docs/verizon-fios/README.md` - guide counts, Fios table row.
+- `field-reports/README.md` - FR-002 listed.
 - **FG026 - Ubee UBC1338 cable gateway.** First equipment guide in this repository built from
   a firsthand field installation rather than the research library. Records Optimum enabling
   bridge mode remotely by telephone support, with no manual gateway reboot required. Published

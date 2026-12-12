@@ -8,6 +8,10 @@ Sanitized reports from real installations.
   bridge mode provisioned remotely by telephone support. Mid-August 2026; recorded
   2026-12-11. `[Community-reported]` — single installation, hardware revision and
   firmware not recorded.
+- [`2026-03-01-verizon-fios-tw-210x-a.md`](2026-03-01-verizon-fios-tw-210x-a.md) — Verizon
+  Fios 5 Gig, TW-210X-A ONT direct to a customer router. March 2026; recorded
+  2026-12-11. `[Community-reported]` — single installation, ONT revision and firmware
+  not recorded.
 
 Further reports are submitted via the [Verified field installation](../.github/ISSUE_TEMPLATE/verified-field-installation.md) issue template and published here once reviewed.
 

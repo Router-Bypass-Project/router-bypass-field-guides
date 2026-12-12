@@ -1,11 +1,11 @@
 # Equipment Index
 
-**v0.1 — Preliminary.** All 26 numbered guides are converted and none is field-verified.
+**v0.1 — Preliminary.** All 27 numbered guides are converted and none is field-verified.
 Start at [README.md](../README.md) if you are new to the repository.
 
-Consolidated index of all 26 equipment field guides in this repository. These are the
-twenty-six numbered guides FG001-FG026; a further row is a named sub-model or variant of
-one of them. Twenty-five of the numbered guides marked **converted** have been reworked
+Consolidated index of all 27 equipment field guides in this repository. These are the
+twenty-seven numbered guides FG001-FG027; a further row is a named sub-model or variant of
+one of them. Twenty-six of the numbered guides marked **converted** have been reworked
 into this repository's format with evidence classifications.
 
 The guides were converted to this format in successive batches, and the conversion
@@ -74,6 +74,7 @@ sources give them; where a designation is a marketing name rather than a unique 
 | FG024 | Optimum | [Gateway 6 (coax and fiber)](optimum-cablevision/gateway-6.md) | `docs/optimum-cablevision/gateway-6.md` | Optimum | Gateway | converted |
 | FG025 | Optimum | [Fiber Gateway 6 Max](optimum-cablevision/gateway-6-max.md) | `docs/optimum-cablevision/gateway-6-max.md` | Optimum | Fiber gateway | converted |
 | FG026 | Ubee | [UBC1338](optimum-cablevision/ubc1338.md) | `docs/optimum-cablevision/ubc1338.md` | Optimum | Cable gateway | published |
+| FG027 | Verizon | [TW-210X-A ONT](verizon-fios/tw-210x-a.md) | `docs/verizon-fios/tw-210x-a.md` | Verizon Fios | ONT | published |
 ---
 
 ## Status notes

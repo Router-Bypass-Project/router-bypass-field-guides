@@ -35,6 +35,7 @@ body fails the evidence validators.
 | UBC1322 (FG016) | 0 | 0 | 15 | 46 | 0 |
 | UBC1326 (FG017) | 0 | 0 | 12 | 45 | 0 |
 | UBC1338 (FG026) | 0 | 0 | 19 | 10 | 1 |
+| TW-210X-A ONT (FG027) | 0 | 0 | 19 | 6 | 1 |
 | Customer-owned DOCSIS 3.1 (FG018) | 0 | 0 | 13 | 39 | 0 |
 | Legacy Cablevision TV (FG019) | 0 | 0 | 11 | 56 | 0 |
 | Fiber Gateway GR140DG (FG021) | 27 | 0 | 2 | 59 | 0 |
@@ -47,11 +48,12 @@ body fails the evidence validators.
 | Fios TV One VMS4100/IPC4100 (FG009) | 0 | 0 | 14 | 74 | 0 |
 | Fios TV+ VMS4100ATV/Stream (FG010) | 8 | 0 | 3 | 80 | 0 |
 
-**Field reports received: one.** `FR-001` records Optimum enabling bridge mode remotely
-on a Ubee UBC1338, performed mid-August 2026 and recorded 2026-12-11. It is published as
-`[Community-reported]`, not Field-verified, because the gateway hardware revision and
-firmware were not recorded. Every other procedure here remains untested against a real
-installation, and that is still the single most important fact on this page.
+**Field reports received: two.** `FR-001` records Optimum enabling bridge mode
+remotely on a Ubee UBC1338; `FR-002` records a Verizon Fios TW-210X-A ONT connected
+directly to a customer router. Both are published as `[Community-reported]`, not
+Field-verified, because hardware revision and firmware were not recorded in either
+case. Every other procedure here remains untested against a real installation, and
+that is still the single most important fact on this page.
 
 There are five classifications and no others: Manufacturer-confirmed, Field-verified,
 Independently corroborated, Community-reported, Unresolved. Retrieval status is not a

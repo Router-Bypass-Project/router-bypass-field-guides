@@ -2,7 +2,7 @@
 
 Field guides for Verizon Fios-supplied equipment.
 
-**Status: ten guides published.** None is field-verified: every guide's
+**Status: eleven guides published.** None is field-verified: every guide's
 `[Field-verified]` count is 0. Read each guide's section 13 before relying on any
 claim.
 
@@ -24,6 +24,9 @@ claim.
 - [`westell-9100em.md`](westell-9100em.md) — Westell 9100EM (v0.1.0, Preliminary). The
   best-identified document in this set (030-300554 Rev. A, June 2008) and the oldest
   hardware; read section 2 before changing anything.
+- [`tw-210x-a.md`](tw-210x-a.md) — Verizon Fios TW-210X-A ONT (v0.1.0, Preliminary).
+  Direct ONT-to-router Ethernet; **no bridge mode involved**. Firsthand single
+  installation; ONT revision and firmware unknown.
 - [`legacy-tv.md`](legacy-tv.md) — Legacy Fios television equipment: Motorola QIP and Cisco
   CHS set-top families (FG007). **Retired equipment**: this guide documents migration, not a
   bypass, and has no per-model interface data. Read section 1 before inventorying.
